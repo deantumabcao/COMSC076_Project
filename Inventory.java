@@ -22,31 +22,31 @@ public class Inventory {
             switch (command) {
                 case "add":
                     System.out.println();
-                    addProducts();
+                    addProduct();
                     break;
                 case "del":
-                    deleteProducts();
+                    deleteProduct();
                     break;
                 case "find":
-                    searchProducts();
+                    searchProduct();
                     break;
                 case "sell":
-                    sellProducts();
+                    sellProduct();
                     break;
                 case "restock":
-                    restockProducts();
+                    restockProduct();
                     break;
                 case "view":
                     viewProducts();
                     break;
                 case "cat":
-                    changeCategory();
+                    changeProductCategory();
                     break;
                 case "load":
-                    load();
+                    loadData();
                     break;
                 case "save":
-                    save();
+                    saveData();
                     break;
                 case "help":
                     System.out.println("""
@@ -73,48 +73,66 @@ public class Inventory {
         scanner.close();
     }
 
-    // add products
-    public static void addProducts() {
+    /**
+     * Authors:
+     */
+    public static void addProduct() {
 
     }
 
-    // delete products
-    public static void deleteProducts() {
+    /**
+     * Authors:
+     */
+    public static void deleteProduct() {
 
     }
 
-    // search products
-    public static void searchProducts() {
+    /**
+     * Authors:
+     */
+    public static void searchProduct() {
 
     }
 
-    // sell products
-    public static void sellProducts() {
+    /**
+     * Authors:
+     */
+    public static void sellProduct() {
 
     }
 
-    // restock products
-    public static void restockProducts() {
+    /**
+     * Authors:
+     */
+    public static void restockProduct() {
 
     }
 
-    // view products
+    /**
+     * Authors:
+     */
     public static void viewProducts() {
 
     }
 
-    // load file
-    public static void load() {
+    /**
+     * Authors:
+     */
+    public static void loadData() {
 
     }
 
-    // save file
-    public static void save() {
+    /**
+     * Authors:
+     */
+    public static void saveData() {
 
     }
 
-    // change category
-    public static void changeCategory() {
+    /**
+     * Authors:
+     */
+    public static void changeProductCategory() {
 
     }
 }
