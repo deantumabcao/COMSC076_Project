@@ -7,18 +7,18 @@ Creation Date: 12/1/2026
 import java.util.Scanner;
 
 public class Inventory {
+    private static Scanner scanner = new Scanner(System.in);// user input
+
     public static void main(String[] args) {
         System.out.println("Inventory Management System".toUpperCase());
         System.out.println();
 
-        Scanner scanner = new Scanner(System.in);// user input
-
         boolean running = true;
         while (running) {
+            System.out.println();
             System.out.print("> ");// prompt command
 
             String command = scanner.nextLine().trim().toLowerCase();
-            System.out.println();
             switch (command) {
                 case "add":
                     System.out.println();
@@ -130,9 +130,19 @@ public class Inventory {
     }
 
     /**
-     * Authors:
+     * Authors: Dean
      */
     public static void changeProductCategory() {
-
+        System.out.print("Enter product ID: ");
+        String id=scanner.nextLine();
+        try{
+            int id_2 = Integer.parseInt(id);
+            //Product product = getProduct(id_2);
+            System.out.print("Enter new product category: ");
+            String category=scanner.nextLine().trim().toLowerCase();
+            //product.setCategory(category);
+        }catch(NumberFormatException e){
+            System.out.println("Error: "+e.getMessage());
+        }
     }
 }
