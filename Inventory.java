@@ -10,18 +10,42 @@ public class Inventory{
     }
     
     //add products
+    public void addProducts(){
+        
+    }
 
     //delete products
+    public void deleteProducts(){
+        
+    }
 
     //search products
+    public void searchProducts(){
+        
+    }
 
     //sell products
+    public void sellProducts(){
+        
+    }
 
     //restock products
+    public void restockProducts(){
+        
+    }
 
     //view products
+    public void viewProducts(){
+        
+    }
 
     //data file
+    public void dataFile(){
+        
+    }
 
     //change category
+    public void changeCategory(){
+        
+    }
 }
