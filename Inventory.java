@@ -136,13 +136,13 @@ public class Inventory {
         System.out.print("Enter product ID: ");
         String id=scanner.nextLine();
         try{
-            int id_2 = Integer.parseInt(id);
-            //Product product = getProduct(id_2);
+            int id2 = Integer.parseInt(id);
+            //Product product = getProduct(id2);
             System.out.print("Enter new product category: ");
             String category=scanner.nextLine().trim().toLowerCase();
             //product.setCategory(category);
         }catch(NumberFormatException e){
-            System.out.println("Error: "+e.getMessage());
+            System.out.println("Error: Product ID not found. "+e.getMessage());
         }
     }
 }
