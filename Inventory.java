@@ -6,8 +6,11 @@ Creation Date: 12/1/2026
 
 import java.util.Scanner;
 
-public class Inventory {
+public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
+
+    private static Inventory<Product> inventory = new Inventory<>();
+    private String password = "codingrocks";
 
     public static void main(String[] args) {
         System.out.println("Inventory Management System".toUpperCase());
@@ -22,31 +25,31 @@ public class Inventory {
             switch (command) {
                 case "add":
                     System.out.println();
-                    addProduct();
+                    inventory.addProduct();
                     break;
                 case "del":
-                    deleteProduct();
+                    inventory.deleteProduct();
                     break;
                 case "find":
-                    searchProduct();
+                    inventory.searchProduct();
                     break;
                 case "sell":
-                    sellProduct();
+                    inventory.sellProduct();
                     break;
                 case "restock":
-                    restockProduct();
+                    inventory.restockProduct();
                     break;
                 case "view":
-                    viewProducts();
+                    inventory.viewProducts();
                     break;
                 case "cat":
-                    changeProductCategory();
+                    inventory.changeProductCategory(inventory);
                     break;
                 case "load":
-                    loadData();
+                    inventory.loadData();
                     break;
                 case "save":
-                    saveData();
+                    inventory.saveData();
                     break;
                 case "help":
                     System.out.println("""
@@ -76,73 +79,74 @@ public class Inventory {
     /**
      * Authors:
      */
-    public static void addProduct() {
+    public void addProduct() {
 
     }
 
     /**
      * Authors:
      */
-    public static void deleteProduct() {
+    public void deleteProduct() {
 
     }
 
     /**
      * Authors:
      */
-    public static void searchProduct() {
+    public Product searchProduct() {
+        return new Product();
+    }
+
+    /**
+     * Authors:
+     */
+    public void sellProduct() {
 
     }
 
     /**
      * Authors:
      */
-    public static void sellProduct() {
+    public void restockProduct() {
 
     }
 
     /**
      * Authors:
      */
-    public static void restockProduct() {
+    public void viewProducts() {
 
     }
 
     /**
      * Authors:
      */
-    public static void viewProducts() {
+    public void loadData() {
 
     }
 
     /**
      * Authors:
      */
-    public static void loadData() {
-
-    }
-
-    /**
-     * Authors:
-     */
-    public static void saveData() {
+    public void saveData() {
 
     }
 
     /**
      * Authors: Dean
      */
-    public static void changeProductCategory() {
-        System.out.print("Enter product ID: ");
-        String id=scanner.nextLine();
-        try{
-            int id2 = Integer.parseInt(id);
-            //Product product = getProduct(id2);
-            System.out.print("Enter new product category: ");
-            String category=scanner.nextLine().trim().toLowerCase();
-            //product.setCategory(category);
-        }catch(NumberFormatException e){
-            System.out.println("Error: Product ID not found. "+e.getMessage());
+    public void changeProductCategory(Inventory<Product> inventory) {
+        System.out.print("Enter admin password: ");
+        String key = scanner.nextLine();
+        if (key.equals(password)) {
+            try {
+                Product product = inventory.searchProduct();
+                System.out.print("Enter new product category: ");
+                String category = scanner.nextLine().trim().toLowerCase();
+                product.setCategory(category);
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Product ID not found. " + e.getMessage());
+            }
         }
     }
 }
