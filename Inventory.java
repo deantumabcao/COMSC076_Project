@@ -10,6 +10,7 @@ public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
 
     private static Inventory<Product> inventory = new Inventory<>();
+    private String password = "codingrocks";
 
     public static void main(String[] args) {
         System.out.println("Inventory Management System".toUpperCase());
@@ -93,7 +94,7 @@ public class Inventory<T> {
      * Authors:
      */
     public Product searchProduct() {
-
+        return new Product();
     }
 
     /**
@@ -135,13 +136,17 @@ public class Inventory<T> {
      * Authors: Dean
      */
     public void changeProductCategory(Inventory<Product> inventory) {
-        try{
-            Product product = inventory.searchProduct();
-            System.out.print("Enter new product category: ");
-            String category=scanner.nextLine().trim().toLowerCase();
-            product.setCategory(category);
-        }catch(NumberFormatException e){
-            System.out.println("Error: Product ID not found. "+e.getMessage());
+        System.out.print("Enter admin password: ");
+        String key = scanner.nextLine();
+        if (key.equals(password)) {
+            try {
+                Product product = inventory.searchProduct();
+                System.out.print("Enter new product category: ");
+                String category = scanner.nextLine().trim().toLowerCase();
+                product.setCategory(category);
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Product ID not found. " + e.getMessage());
+            }
         }
     }
 }
