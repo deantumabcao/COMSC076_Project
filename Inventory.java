@@ -16,7 +16,7 @@ public class Inventory {
         boolean running = true;
         while (running) {
             System.out.println();
-            System.out.print("> ");// prompt command
+            System.out.print("Enter command: ");// prompt command
 
             String command = scanner.nextLine().trim().toLowerCase();
             switch (command) {
