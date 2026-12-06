@@ -6,11 +6,18 @@ Creation Date: 12/1/2026
 
 public class Product {
     private String name;
-    private int id;
+    private String id;
     private String category;
     private double price;
     private int quantity;
-    
+
+    public Product(String name, String id, String category, double price, int quantity) {
+        this.name = name;
+        this.id = id;
+        this.category = category;
+        this.price = price;
+        this.quantity = quantity;
+    }
     public String getName() {
         return name;
     }
