@@ -4,11 +4,13 @@ Course: COMSC76
 Creation Date: 12/1/2026
 */
 
+import java.util.HashMap;
 import java.util.Scanner;
 
 public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
-
+   
+    private static HashMap<String, Product> productMap = new HashMap<>(); // Hashmap for products
     private static Inventory<Product> inventory = new Inventory<>();
     private String password = "codingrocks";
 
@@ -27,8 +29,8 @@ public class Inventory<T> {
                     System.out.println();
                     inventory.addProduct();
                     break;
-                case "del":
-                    inventory.deleteProduct();
+                case "remove":
+                    inventory.removeProduct();
                     break;
                 case "find":
                     inventory.searchProduct();
@@ -56,7 +58,7 @@ public class Inventory<T> {
                             Commands:
                             view\tView product of inventory
                             add\tAdd product to inventory
-                            del\tDelete product from inventory
+                            remove\tRemoves product from inventory
                             find\tSearch for product in inventory
                             sell\tSell product from inventory
                             restock\tRestock product of inventory
@@ -77,42 +79,242 @@ public class Inventory<T> {
     }
 
     /**
-     * Authors:
+     * Authors: Kristy Thai
      */
     public void addProduct() {
+        System.out.println("ADD PRODUCT: ");
+        
+        // Product name input (add)
+        System.out.print("Enter Product Name: ");
+        String nameInput = scanner.nextLine().trim();
+        if (nameInput.isEmpty()) {
+            System.out.println("Error: Product name cannot be blank");
+            return;
+        }
+        
+        String[] words = nameInput.split("\\s+");
+        String name = "";
+        for (String w : words) {
+            if (w.length() > 0) {
+                name += w.substring(0, 1).toUpperCase() 
+                        + w.substring(1).toLowerCase() + " ";
+            }
+        }
+        name = name.trim();
 
+        // Product 4-letter code input (add)
+        String idLetters = "";
+        while (true) {
+            System.out.print("Enter ID 4-letter code (ex. OFFC): ");
+            idLetters = scanner.nextLine().trim().toUpperCase();
+            
+            if (idLetters.matches(".*\\d.*")) {
+                System.out.println("Error: Input cannot have numbers");
+            } else if (idLetters.matches(".*[^A-Z].*")) { 
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idLetters.matches("^[A-Z]{4}$")) {
+                System.out.println("Error: Input has to be exactly 4 letters");
+            } else {
+                break; 
+            }
+        }
+
+        // Product 3-digit code input (add)
+        String idNumbers = "";
+        while (true) {
+            System.out.print("Enter ID 3-digit code (ex. 017): ");
+            idNumbers = scanner.nextLine().trim();
+            
+            if (idNumbers.matches(".*[a-zA-Z].*")) {
+                System.out.println("Error: Input cannot have letters");
+            } else if (idNumbers.matches(".*[^0-9].*")) { 
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idNumbers.matches("^\\d{3}$")) {
+                System.out.println("Error: Input has to be exactly 3 digits");
+            } else {
+                break; 
+            }
+        }
+
+        // Finalized ID (LETTER-DIGIT)
+        String id = idLetters + "-" + idNumbers;
+
+        // Inventory ID check
+        if (productMap.containsKey(id)) {
+            System.out.println("Error: Product ID '" + id 
+                    + "' is already in inventory");
+            return;
+        }
+
+        // Product category input
+        String category = "";
+        while (true) {
+            System.out.print("Enter Category: ");
+            String categoryInput = scanner.nextLine().trim();
+            
+            if (categoryInput.matches(".*\\d.*")) {
+                System.out.println("Error: Category cannot contain numbers");
+            } else if (categoryInput.isEmpty()) {
+                System.out.println("Error: Category cannot be blank");
+            } else {
+                category = categoryInput.substring(0, 1).toUpperCase() 
+                        + categoryInput.substring(1).toLowerCase();
+                break;
+            }
+        }
+
+        // Product price input
+        double price = -1;
+        while (price < 0) {
+            System.out.print("Enter Price: $");
+            try {
+                price = Double.parseDouble(scanner.nextLine().trim());
+                if (price < 0) {
+                    System.out.println("Error: Price cannot be negative");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Input can only contain numbers");
+                price = -1;
+            }
+        }
+
+        // Product quantity input
+        int quantity = -1;
+        while (quantity < 0) {
+            System.out.print("Enter Quantity in Stock: ");
+            try {
+                quantity = Integer.parseInt(scanner.nextLine().trim());
+                if (quantity < 0) {
+                    System.out.println("Error: Quantity cannot be negative.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Input can only contain numbers");
+                quantity = -1;
+            }
+        }
+
+        // Save product to hashmap
+        Product newProduct = new Product(name, id, category, price, quantity);
+        productMap.put(id, newProduct);
+        
+        System.out.println("Item '" + name + "' successfully added to inventory");
     }
 
     /**
-     * Authors:
+     * Authors: Kristy Thai
      */
-    public void deleteProduct() {
+    public void removeProduct() {
+        System.out.println("REMOVE PRODUCT: ");
+        System.out.println("1. Remove by Product ID");
+        System.out.println("2. Remove by Product Name");
+        System.out.print("Option: ");
+        
+        String option = scanner.nextLine().trim();
 
+        if (option.equals("1")) {
+        	
+            // Product 4-letter code input (remove)
+            String idLetters = "";
+            while (true) {
+                System.out.print("Enter ID 4-letter code (ex. OFFC): ");
+                idLetters = scanner.nextLine().trim().toUpperCase();
+                
+                if (idLetters.matches(".*\\d.*")) {
+                    System.out.println("Error: Input cannot have numbers");
+                } else if (idLetters.matches(".*[^A-Z].*")) {
+                    System.out.println("Error: Input cannot have symbols/spaces");
+                } else if (!idLetters.matches("^[A-Z]{4}$")) {
+                    System.out.println("Error: Input has to be exactly 4 letters");
+                } else {
+                    break; 
+                }
+            }
+
+            // Product 3-digit code input (remove)
+            String idNumbers = "";
+            while (true) {
+                System.out.print("Enter ID 3-digit code (ex. 017): ");
+                idNumbers = scanner.nextLine().trim();
+                
+                if (idNumbers.matches(".*[a-zA-Z].*")) {
+                    System.out.println("Error: Input cannot have letters");
+                } else if (idNumbers.matches(".*[^0-9].*")) {
+                    System.out.println("Error: Input cannot have symbols/spaces");
+                } else if (!idNumbers.matches("^\\d{3}$")) {
+                    System.out.println("Error: Input has to be exactly 3 digits");
+                } else {
+                    break; 
+                }
+            }
+
+            String id = idLetters + "-" + idNumbers;
+
+            // Remove product from map
+            if (productMap.containsKey(id)) {
+                Product removedProduct = productMap.remove(id);
+                System.out.println("Product '" + removedProduct.getName() 
+                        + "' has successfully been removed");
+            } else {
+                System.out.println("Error: Product ID '" + id 
+                        + "' cannot be found");
+            }
+            
+        } else if (option.equals("2")) {
+        	
+            // Product name input (remove)
+            System.out.print("Enter product name to remove: ");
+            String nameSearch = scanner.nextLine().trim();
+            
+            if (nameSearch.isEmpty()) {
+                System.out.println("Error: Product name cannot be blank");
+                return;
+            }
+
+            // Loop to find ID name match
+            String idSearch = null;
+            for (Product p : productMap.values()) {
+                if (p.getName().equalsIgnoreCase(nameSearch)) {
+                    idSearch = p.getId();
+                    break; 
+                }
+            }
+
+            if (idSearch != null) {
+                productMap.remove(idSearch);
+                System.out.println("Product '" + nameSearch 
+                        + "' has successfully been removed");
+            } else {
+                System.out.println("Error: Product name '" + nameSearch 
+                        + "' cannot be found");
+            }
+
+        } else {
+            System.out.println("Error: Please enter 1 or 2");
+        }
     }
-
     /**
-     * Authors:
+     * Authors: Gregorio Pena
      */
     public Product searchProduct() {
         return new Product();
     }
 
     /**
-     * Authors:
+     * Authors: Gregorio Pena
      */
     public void sellProduct() {
 
     }
 
     /**
-     * Authors:
+     * Authors: Jesse Hawkes
      */
     public void restockProduct() {
 
     }
 
     /**
-     * Authors:
+     * Authors: Jesse Hawkes
      */
     public void viewProducts() {
 
