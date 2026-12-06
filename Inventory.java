@@ -297,7 +297,7 @@ public class Inventory<T> {
      * Authors: Gregorio Pena, Dean Tumabcao
      */
     public void searchProduct(HashMap<String, Product> productMap) {
-        System.out.print("Enter product ID to search in format '####-###': ");
+        System.out.print("Enter product ID to search (ex. OFFC-017): ");
         String id = scanner.nextLine().trim().toUpperCase();
         Product p = productMap.get(id);
         System.out.println("Product: " + p.getId() + " | " + p.getName() + " | " + p.getCategory() + " | "
