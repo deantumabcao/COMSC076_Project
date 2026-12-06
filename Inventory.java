@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
-   
+
     private static HashMap<String, Product> productMap = new HashMap<>(); // Hashmap for products
     private static Inventory<Product> inventory = new Inventory<>();
     private String password = "codingrocks";
@@ -33,7 +33,7 @@ public class Inventory<T> {
                     inventory.removeProduct();
                     break;
                 case "find":
-                    inventory.searchProduct();
+                    inventory.searchProduct(productMap);
                     break;
                 case "sell":
                     inventory.sellProduct();
@@ -45,7 +45,7 @@ public class Inventory<T> {
                     inventory.viewProducts();
                     break;
                 case "cat":
-                    inventory.changeProductCategory(inventory);
+                    inventory.changeProductCategory(productMap);
                     break;
                 case "load":
                     inventory.loadData();
@@ -83,7 +83,7 @@ public class Inventory<T> {
      */
     public void addProduct() {
         System.out.println("ADD PRODUCT: ");
-        
+
         // Product name input (add)
         System.out.print("Enter Product Name: ");
         String nameInput = scanner.nextLine().trim();
@@ -91,12 +91,12 @@ public class Inventory<T> {
             System.out.println("Error: Product name cannot be blank");
             return;
         }
-        
+
         String[] words = nameInput.split("\\s+");
         String name = "";
         for (String w : words) {
             if (w.length() > 0) {
-                name += w.substring(0, 1).toUpperCase() 
+                name += w.substring(0, 1).toUpperCase()
                         + w.substring(1).toLowerCase() + " ";
             }
         }
@@ -107,15 +107,15 @@ public class Inventory<T> {
         while (true) {
             System.out.print("Enter ID 4-letter code (ex. OFFC): ");
             idLetters = scanner.nextLine().trim().toUpperCase();
-            
+
             if (idLetters.matches(".*\\d.*")) {
                 System.out.println("Error: Input cannot have numbers");
-            } else if (idLetters.matches(".*[^A-Z].*")) { 
+            } else if (idLetters.matches(".*[^A-Z].*")) {
                 System.out.println("Error: Input cannot have symbols/spaces");
             } else if (!idLetters.matches("^[A-Z]{4}$")) {
                 System.out.println("Error: Input has to be exactly 4 letters");
             } else {
-                break; 
+                break;
             }
         }
 
@@ -124,15 +124,15 @@ public class Inventory<T> {
         while (true) {
             System.out.print("Enter ID 3-digit code (ex. 017): ");
             idNumbers = scanner.nextLine().trim();
-            
+
             if (idNumbers.matches(".*[a-zA-Z].*")) {
                 System.out.println("Error: Input cannot have letters");
-            } else if (idNumbers.matches(".*[^0-9].*")) { 
+            } else if (idNumbers.matches(".*[^0-9].*")) {
                 System.out.println("Error: Input cannot have symbols/spaces");
             } else if (!idNumbers.matches("^\\d{3}$")) {
                 System.out.println("Error: Input has to be exactly 3 digits");
             } else {
-                break; 
+                break;
             }
         }
 
@@ -141,7 +141,7 @@ public class Inventory<T> {
 
         // Inventory ID check
         if (productMap.containsKey(id)) {
-            System.out.println("Error: Product ID '" + id 
+            System.out.println("Error: Product ID '" + id
                     + "' is already in inventory");
             return;
         }
@@ -151,13 +151,13 @@ public class Inventory<T> {
         while (true) {
             System.out.print("Enter Category: ");
             String categoryInput = scanner.nextLine().trim();
-            
+
             if (categoryInput.matches(".*\\d.*")) {
                 System.out.println("Error: Category cannot contain numbers");
             } else if (categoryInput.isEmpty()) {
                 System.out.println("Error: Category cannot be blank");
             } else {
-                category = categoryInput.substring(0, 1).toUpperCase() 
+                category = categoryInput.substring(0, 1).toUpperCase()
                         + categoryInput.substring(1).toLowerCase();
                 break;
             }
@@ -196,7 +196,7 @@ public class Inventory<T> {
         // Save product to hashmap
         Product newProduct = new Product(name, id, category, price, quantity);
         productMap.put(id, newProduct);
-        
+
         System.out.println("Item '" + name + "' successfully added to inventory");
     }
 
@@ -208,17 +208,17 @@ public class Inventory<T> {
         System.out.println("1. Remove by Product ID");
         System.out.println("2. Remove by Product Name");
         System.out.print("Option: ");
-        
+
         String option = scanner.nextLine().trim();
 
         if (option.equals("1")) {
-        	
+
             // Product 4-letter code input (remove)
             String idLetters = "";
             while (true) {
                 System.out.print("Enter ID 4-letter code (ex. OFFC): ");
                 idLetters = scanner.nextLine().trim().toUpperCase();
-                
+
                 if (idLetters.matches(".*\\d.*")) {
                     System.out.println("Error: Input cannot have numbers");
                 } else if (idLetters.matches(".*[^A-Z].*")) {
@@ -226,7 +226,7 @@ public class Inventory<T> {
                 } else if (!idLetters.matches("^[A-Z]{4}$")) {
                     System.out.println("Error: Input has to be exactly 4 letters");
                 } else {
-                    break; 
+                    break;
                 }
             }
 
@@ -235,7 +235,7 @@ public class Inventory<T> {
             while (true) {
                 System.out.print("Enter ID 3-digit code (ex. 017): ");
                 idNumbers = scanner.nextLine().trim();
-                
+
                 if (idNumbers.matches(".*[a-zA-Z].*")) {
                     System.out.println("Error: Input cannot have letters");
                 } else if (idNumbers.matches(".*[^0-9].*")) {
@@ -243,7 +243,7 @@ public class Inventory<T> {
                 } else if (!idNumbers.matches("^\\d{3}$")) {
                     System.out.println("Error: Input has to be exactly 3 digits");
                 } else {
-                    break; 
+                    break;
                 }
             }
 
@@ -252,19 +252,19 @@ public class Inventory<T> {
             // Remove product from map
             if (productMap.containsKey(id)) {
                 Product removedProduct = productMap.remove(id);
-                System.out.println("Product '" + removedProduct.getName() 
+                System.out.println("Product '" + removedProduct.getName()
                         + "' has successfully been removed");
             } else {
-                System.out.println("Error: Product ID '" + id 
+                System.out.println("Error: Product ID '" + id
                         + "' cannot be found");
             }
-            
+
         } else if (option.equals("2")) {
-        	
+
             // Product name input (remove)
             System.out.print("Enter product name to remove: ");
             String nameSearch = scanner.nextLine().trim();
-            
+
             if (nameSearch.isEmpty()) {
                 System.out.println("Error: Product name cannot be blank");
                 return;
@@ -275,16 +275,16 @@ public class Inventory<T> {
             for (Product p : productMap.values()) {
                 if (p.getName().equalsIgnoreCase(nameSearch)) {
                     idSearch = p.getId();
-                    break; 
+                    break;
                 }
             }
 
             if (idSearch != null) {
                 productMap.remove(idSearch);
-                System.out.println("Product '" + nameSearch 
+                System.out.println("Product '" + nameSearch
                         + "' has successfully been removed");
             } else {
-                System.out.println("Error: Product name '" + nameSearch 
+                System.out.println("Error: Product name '" + nameSearch
                         + "' cannot be found");
             }
 
@@ -292,11 +292,15 @@ public class Inventory<T> {
             System.out.println("Error: Please enter 1 or 2");
         }
     }
+
     /**
-     * Authors: Gregorio Pena
+     * Authors: Gregorio Pena, Dean Tumabcao
      */
-    public Product searchProduct() {
-        return new Product();
+    public void searchProduct(HashMap<String, Product> productMap) {
+        System.out.print("Enter product ID to search: ");
+        String id = scanner.nextLine().trim();
+        Product p = productMap.get(id);
+        System.out.println(p);
     }
 
     /**
@@ -335,14 +339,16 @@ public class Inventory<T> {
     }
 
     /**
-     * Authors: Dean
+     * Authors: Dean Tumabcao
      */
-    public void changeProductCategory(Inventory<Product> inventory) {
+    public void changeProductCategory(HashMap<String, Product> productMap) {
         System.out.print("Enter admin password: ");
         String key = scanner.nextLine();
         if (key.equals(password)) {
             try {
-                Product product = inventory.searchProduct();
+                System.out.print("Enter product ID to search: ");
+                String id = scanner.nextLine().trim();
+                Product product = productMap.get(id);
                 System.out.print("Enter new product category: ");
                 String category = scanner.nextLine().trim().toLowerCase();
                 product.setCategory(category);
