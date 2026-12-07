@@ -4,6 +4,7 @@ Course: COMSC76
 Creation Date: 12/1/2026
 */
 
+import java.io.File;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -14,9 +15,11 @@ public class Inventory<T> {
     private static Inventory<Product> inventory = new Inventory<>();
     private String password = "codingrocks";
 
+    /**
+     * Authors: Dean Tumabcao
+     */
     public static void main(String[] args) {
-        System.out.println("Inventory Management System".toUpperCase());
-        System.out.println();
+        System.out.println("INVENTORY MANAGEMENT SYSTEM");
 
         boolean running = true;
         while (running) {
@@ -30,27 +33,31 @@ public class Inventory<T> {
                     inventory.addProduct();
                     break;
                 case "remove":
+                    System.out.println();
                     inventory.removeProduct();
                     break;
-                case "find":
+                case "search":
+                    System.out.println();
                     inventory.searchProduct(productMap);
                     break;
                 case "sell":
+                    System.out.println();
                     inventory.sellProduct();
                     break;
                 case "restock":
+                    System.out.println();
                     inventory.restockProduct();
                     break;
                 case "view":
+                    System.out.println();
                     inventory.viewProducts();
                     break;
                 case "cat":
+                    System.out.println();
                     inventory.changeProductCategory(productMap);
                     break;
-                case "load":
-                    inventory.loadData();
-                    break;
                 case "save":
+                    System.out.println();
                     inventory.saveData();
                     break;
                 case "help":
@@ -59,7 +66,7 @@ public class Inventory<T> {
                             view\tView product of inventory
                             add\tAdd product to inventory
                             remove\tRemoves product from inventory
-                            find\tSearch for product in inventory
+                            search\tSearch for product in inventory
                             sell\tSell product from inventory
                             restock\tRestock product of inventory
                             cat\tChange product category
@@ -69,8 +76,11 @@ public class Inventory<T> {
                 case "exit":
                     running = false;
                     break;
+                case "":
+                    System.out.println("Empty command. Try 'help' for commands.");
+                    break;
                 default:
-                    System.out.println("Unknown command: '" + command + "'. Try help for commands.");
+                    System.out.println("Unknown command. Try 'help' for commands.");
                     break;
             }
         }
@@ -197,7 +207,9 @@ public class Inventory<T> {
         Product newProduct = new Product(name, id, category, price, quantity);
         productMap.put(id, newProduct);
 
-        System.out.println("Item '" + name + "' successfully added to inventory");
+        System.out
+                .println("Successfully added to inventory item '" + name + "' (" + id + ") of quantity " + quantity
+                        + ".");
     }
 
     /**
@@ -297,11 +309,36 @@ public class Inventory<T> {
      * Authors: Gregorio Pena, Dean Tumabcao
      */
     public void searchProduct(HashMap<String, Product> productMap) {
+        System.out.println("SEARCH PRODUCT: ");
         System.out.print("Enter product ID to search (ex. OFFC-017): ");
         String id = scanner.nextLine().trim().toUpperCase();
         Product p = productMap.get(id);
-        System.out.println("Product: " + p.getId() + " | " + p.getName() + " | " + p.getCategory() + " | "
-                + p.getPrice() + " | " + p.getQuantity());
+        if (p != null) {
+            System.out.println("Product: " + p.getId() + " | " + p.getName() + " | " + p.getCategory() + " | "
+                    + p.getPrice() + " | " + p.getQuantity());
+        }
+    }
+
+    /**
+     * Authors: Gregorio Pena, Dean Tumabcao
+     */
+    public void searchProduct(HashMap<String, Product> productMap, String id) {
+        id = id.trim().toUpperCase();
+        Product p = productMap.get(id);
+        if (p != null) {
+            System.out.println("Product: " + p.getId() + " | " + p.getName() + " | " + p.getCategory() + " | "
+                    + p.getPrice() + " | " + p.getQuantity());
+        }
+    }
+
+    /**
+     * Authors: Gregorio Pena, Dean Tumabcao
+     */
+    public Product findProduct(HashMap<String, Product> productMap) {
+        System.out.println("SEARCH PRODUCT: ");
+        System.out.print("Enter product ID to search (ex. OFFC-017): ");
+        String id = scanner.nextLine().trim().toUpperCase();
+        return productMap.get(id);
     }
 
     /**
@@ -326,17 +363,17 @@ public class Inventory<T> {
     }
 
     /**
-     * Authors:
+     * Authors: Leyi Jing, Dean Tumabcao
      */
     public void loadData() {
 
     }
 
     /**
-     * Authors:
+     * Authors: Leyi Jing, Dean Tumabcao
      */
     public void saveData() {
-
+        File f = new File("inventory.txt");
     }
 
     /**
@@ -346,16 +383,31 @@ public class Inventory<T> {
         System.out.print("Enter admin password: ");
         String key = scanner.nextLine();
         if (key.equals(password)) {
-            try {
-                System.out.print("Enter product ID to search: ");
-                String id = scanner.nextLine().trim();
-                Product product = productMap.get(id);
-                System.out.print("Enter new product category: ");
-                String category = scanner.nextLine().trim().toLowerCase();
-                product.setCategory(category);
-            } catch (NumberFormatException e) {
-                System.out.println("Error: Product ID not found. " + e.getMessage());
+            System.out.println("CHANGE PRODUCT CATEGORY: ");
+            Product p = findProduct(productMap);
+            if (p != null) {
+                System.out.println("Product '" + p.getName() + "' (" + p.getId() + ") belongs to category '"
+                        + p.getCategory() + "'.");
+                String category = "";
+                while (true) {
+                    System.out.print("Enter new product Category: ");
+                    String categoryInput = scanner.nextLine().trim();
+
+                    if (categoryInput.matches(".*\\d.*")) {
+                        System.out.println("Error: Category cannot contain numbers");
+                    } else if (categoryInput.isEmpty()) {
+                        System.out.println("Error: Category cannot be blank");
+                    } else {
+                        category = categoryInput.substring(0, 1).toUpperCase()
+                                + categoryInput.substring(1).toLowerCase();
+                        break;
+                    }
+                }
+                p.setCategory(category);
+                searchProduct(productMap, p.getId());
             }
+        } else {
+            System.out.println("Wrong password.");
         }
     }
 }
