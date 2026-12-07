@@ -7,6 +7,9 @@ Creation Date: 12/1/2026
 import java.io.File;
 import java.util.HashMap;
 import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
@@ -352,15 +355,128 @@ public class Inventory<T> {
      * Authors: Jesse Hawkes
      */
     public void restockProduct() {
+       System.out.println("RESTOCK PRODUCT:");
 
-    }
+       // Ask for product ID
+       System.out.print("Enter Product ID (ex. ELEC-001): ");
+       String id = scanner.nextLine().trim().toUpperCase();
+
+       // Check if product exists
+       Product product = productMap.get(id);
+
+       if (product == null) {
+           System.out.println("Error: Product ID '" + id + "' cannot be found.");
+           return;
+       }
+
+       // Ask for restock quantity
+       int amount = 0;
+
+       while (amount <= 0) {
+           System.out.print("Enter quantity to restock: ");
+
+           try {
+               amount = Integer.parseInt(scanner.nextLine().trim());
+
+               if (amount <= 0) {
+                   System.out.println("Error: Restock quantity must be greater than 0.");
+               } else if ((long) product.getQuantity() + amount > Integer.MAX_VALUE) {
+                   System.out.println("Error: Restock quantity is too large.");
+                   amount = 0;
+               }
+
+           } catch (NumberFormatException e) {
+               System.out.println("Error: Please enter a valid whole number.");
+               amount = 0;
+           }
+       }
+
+       // Update product quantity
+       product.setQuantity(product.getQuantity() + amount);
+
+       System.out.println("Successfully restocked '" + product.getName() + "'.");
+       System.out.println("Quantity added: " + amount);
+       System.out.println("Updated stock: " + product.getQuantity());
+   }
 
     /**
      * Authors: Jesse Hawkes
      */
     public void viewProducts() {
+	    System.out.println("INVENTORY PRODUCTS:");
 
-    }
+	    // Store products that are currently in stock
+	    ArrayList<Product> products = new ArrayList<>();
+
+	    int totalUnits = 0;
+
+	    for (Product p : productMap.values()) {
+	        if (p.getQuantity() > 0) {
+	            products.add(p);
+	            totalUnits += p.getQuantity();
+	        }
+	    }
+
+	    // Check if inventory is empty
+	    if (products.isEmpty()) {
+	        System.out.println("No products currently in stock.");
+	        return;
+	    }
+
+	    // Sort products by ID
+	    Collections.sort(products, Comparator.comparing(Product::getId));
+
+	    // Display inventory summary
+	    System.out.println("Products currently in stock: " + products.size());
+	    System.out.println("Total units available: " + totalUnits);
+	    System.out.println();
+
+	    // Display products in pages of 10
+	    int pageSize = 10;
+	    int totalPages = (int) Math.ceil((double) products.size() / pageSize);
+
+	    for (int i = 0; i < products.size(); i++) {
+
+	        // Display table header at the beginning of each page
+	        if (i % pageSize == 0) {
+	            int currentPage = (i / pageSize) + 1;
+
+	            System.out.println("Page " + currentPage + " of " + totalPages);
+	            System.out.printf("%-12s %-35s %-22s %-10s %-10s%n",
+	                    "Product ID", "Name", "Category", "Price", "Quantity");
+
+	            System.out.println("------------------------------------------------------------------------------------------");
+	        }
+
+	        Product p = products.get(i);
+
+	        System.out.printf("%-12s %-35s %-22s $%-9.2f %-10d%n",
+	                p.getId(),
+	                p.getName(),
+	                p.getCategory(),
+	                p.getPrice(),
+	                p.getQuantity());
+
+	        // Pause after every 10 products
+	        if ((i + 1) % pageSize == 0 && i + 1 < products.size()) {
+	            System.out.println();
+	            System.out.print("Press Enter to view the next page (or Q to quit): ");
+
+	            String input = scanner.nextLine().trim();
+
+	            if (input.equalsIgnoreCase("q")) {
+	                System.out.println("Inventory display closed.");
+	                return;
+	            }
+
+	            System.out.println();
+	        }
+	    }
+
+	    System.out.println();
+	    System.out.println("End of inventory.");
+	    System.out.println("Total products displayed: " + products.size());
+	}
 
     /**
      * Authors: Leyi Jing, Dean Tumabcao
