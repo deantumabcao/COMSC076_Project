@@ -211,8 +211,7 @@ public class Inventory<T> {
         productMap.put(id, newProduct);
 
         System.out
-                .println("Successfully added to inventory item '" + name + "' (" + id + ") of quantity " + quantity
-                        + ".");
+                .println("Successfully added to inventory product '" + name + "' (" + id + ") of quantity " + quantity);
     }
 
     /**
@@ -267,8 +266,8 @@ public class Inventory<T> {
             // Remove product from map
             if (productMap.containsKey(id)) {
                 Product removedProduct = productMap.remove(id);
-                System.out.println("Product '" + removedProduct.getName()
-                        + "' has successfully been removed");
+                System.out.println(
+                        "Successfully removed product '" + removedProduct.getName() + "' (" + id + ") from inventory");
             } else {
                 System.out.println("Error: Product ID '" + id
                         + "' cannot be found");
@@ -296,8 +295,8 @@ public class Inventory<T> {
 
             if (idSearch != null) {
                 productMap.remove(idSearch);
-                System.out.println("Product '" + nameSearch
-                        + "' has successfully been removed");
+                System.out
+                        .println("Successfully removed product '" + nameSearch + "' (" + idSearch + ") from inventory");
             } else {
                 System.out.println("Error: Product name '" + nameSearch
                         + "' cannot be found");
@@ -313,8 +312,38 @@ public class Inventory<T> {
      */
     public void searchProduct(HashMap<String, Product> productMap) {
         System.out.println("SEARCH PRODUCT: ");
-        System.out.print("Enter product ID to search (ex. OFFC-017): ");
-        String id = scanner.nextLine().trim().toUpperCase();
+        String idLetters = "";
+        while (true) {
+            System.out.print("Enter ID 4-letter code (ex. OFFC): ");
+            idLetters = scanner.nextLine().trim().toUpperCase();
+
+            if (idLetters.matches(".*\\d.*")) {
+                System.out.println("Error: Input cannot have numbers");
+            } else if (idLetters.matches(".*[^A-Z].*")) {
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idLetters.matches("^[A-Z]{4}$")) {
+                System.out.println("Error: Input has to be exactly 4 letters");
+            } else {
+                break;
+            }
+        }
+        String idNumbers = "";
+        while (true) {
+            System.out.print("Enter ID 3-digit code (ex. 017): ");
+            idNumbers = scanner.nextLine().trim();
+
+            if (idNumbers.matches(".*[a-zA-Z].*")) {
+                System.out.println("Error: Input cannot have letters");
+            } else if (idNumbers.matches(".*[^0-9].*")) {
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idNumbers.matches("^\\d{3}$")) {
+                System.out.println("Error: Input has to be exactly 3 digits");
+            } else {
+                break;
+            }
+        }
+
+        String id = idLetters + "-" + idNumbers;
         Product p = productMap.get(id);
         if (p != null) {
             System.out.println("Product: " + p.getId() + " | " + p.getName() + " | " + p.getCategory() + " | "
@@ -339,8 +368,38 @@ public class Inventory<T> {
      */
     public Product findProduct(HashMap<String, Product> productMap) {
         System.out.println("SEARCH PRODUCT: ");
-        System.out.print("Enter product ID to search (ex. OFFC-017): ");
-        String id = scanner.nextLine().trim().toUpperCase();
+        String idLetters = "";
+        while (true) {
+            System.out.print("Enter ID 4-letter code (ex. OFFC): ");
+            idLetters = scanner.nextLine().trim().toUpperCase();
+
+            if (idLetters.matches(".*\\d.*")) {
+                System.out.println("Error: Input cannot have numbers");
+            } else if (idLetters.matches(".*[^A-Z].*")) {
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idLetters.matches("^[A-Z]{4}$")) {
+                System.out.println("Error: Input has to be exactly 4 letters");
+            } else {
+                break;
+            }
+        }
+        String idNumbers = "";
+        while (true) {
+            System.out.print("Enter ID 3-digit code (ex. 017): ");
+            idNumbers = scanner.nextLine().trim();
+
+            if (idNumbers.matches(".*[a-zA-Z].*")) {
+                System.out.println("Error: Input cannot have letters");
+            } else if (idNumbers.matches(".*[^0-9].*")) {
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idNumbers.matches("^\\d{3}$")) {
+                System.out.println("Error: Input has to be exactly 3 digits");
+            } else {
+                break;
+            }
+        }
+
+        String id = idLetters + "-" + idNumbers;
         return productMap.get(id);
     }
 
@@ -355,128 +414,158 @@ public class Inventory<T> {
      * Authors: Jesse Hawkes
      */
     public void restockProduct() {
-       System.out.println("RESTOCK PRODUCT:");
+        System.out.println("RESTOCK PRODUCT:");
 
-       // Ask for product ID
-       System.out.print("Enter Product ID (ex. ELEC-001): ");
-       String id = scanner.nextLine().trim().toUpperCase();
+        // Ask for product ID
+        String idLetters = "";
+        while (true) {
+            System.out.print("Enter ID 4-letter code (ex. OFFC): ");
+            idLetters = scanner.nextLine().trim().toUpperCase();
 
-       // Check if product exists
-       Product product = productMap.get(id);
+            if (idLetters.matches(".*\\d.*")) {
+                System.out.println("Error: Input cannot have numbers");
+            } else if (idLetters.matches(".*[^A-Z].*")) {
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idLetters.matches("^[A-Z]{4}$")) {
+                System.out.println("Error: Input has to be exactly 4 letters");
+            } else {
+                break;
+            }
+        }
+        String idNumbers = "";
+        while (true) {
+            System.out.print("Enter ID 3-digit code (ex. 017): ");
+            idNumbers = scanner.nextLine().trim();
 
-       if (product == null) {
-           System.out.println("Error: Product ID '" + id + "' cannot be found.");
-           return;
-       }
+            if (idNumbers.matches(".*[a-zA-Z].*")) {
+                System.out.println("Error: Input cannot have letters");
+            } else if (idNumbers.matches(".*[^0-9].*")) {
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idNumbers.matches("^\\d{3}$")) {
+                System.out.println("Error: Input has to be exactly 3 digits");
+            } else {
+                break;
+            }
+        }
+        String id = idLetters + "-" + idNumbers;
 
-       // Ask for restock quantity
-       int amount = 0;
+        // Check if product exists
+        Product product = productMap.get(id);
 
-       while (amount <= 0) {
-           System.out.print("Enter quantity to restock: ");
+        if (product == null) {
+            System.out.println("Error: Product ID '" + id + "' cannot be found.");
+            return;
+        }
 
-           try {
-               amount = Integer.parseInt(scanner.nextLine().trim());
+        // Ask for restock quantity
+        int amount = 0;
 
-               if (amount <= 0) {
-                   System.out.println("Error: Restock quantity must be greater than 0.");
-               } else if ((long) product.getQuantity() + amount > Integer.MAX_VALUE) {
-                   System.out.println("Error: Restock quantity is too large.");
-                   amount = 0;
-               }
+        while (amount <= 0) {
+            System.out.print("Enter quantity to restock: ");
 
-           } catch (NumberFormatException e) {
-               System.out.println("Error: Please enter a valid whole number.");
-               amount = 0;
-           }
-       }
+            try {
+                amount = Integer.parseInt(scanner.nextLine().trim());
 
-       // Update product quantity
-       product.setQuantity(product.getQuantity() + amount);
+                if (amount <= 0) {
+                    System.out.println("Error: Restock quantity must be greater than 0.");
+                } else if ((long) product.getQuantity() + amount > Integer.MAX_VALUE) {
+                    System.out.println("Error: Restock quantity is too large.");
+                    amount = 0;
+                }
 
-       System.out.println("Successfully restocked '" + product.getName() + "'.");
-       System.out.println("Quantity added: " + amount);
-       System.out.println("Updated stock: " + product.getQuantity());
-   }
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Please enter a valid whole number.");
+                amount = 0;
+            }
+        }
+
+        // Update product quantity
+        product.setQuantity(product.getQuantity() + amount);
+
+        System.out.println("Successfully restocked '" + product.getName() + "'.");
+        System.out.println("Quantity added: " + amount);
+        System.out.println("Updated stock: " + product.getQuantity());
+    }
 
     /**
      * Authors: Jesse Hawkes
      */
     public void viewProducts() {
-	    System.out.println("INVENTORY PRODUCTS:");
+        System.out.println("INVENTORY PRODUCTS:");
 
-	    // Store products that are currently in stock
-	    ArrayList<Product> products = new ArrayList<>();
+        // Store products that are currently in stock
+        ArrayList<Product> products = new ArrayList<>();
 
-	    int totalUnits = 0;
+        int totalUnits = 0;
 
-	    for (Product p : productMap.values()) {
-	        if (p.getQuantity() > 0) {
-	            products.add(p);
-	            totalUnits += p.getQuantity();
-	        }
-	    }
+        for (Product p : productMap.values()) {
+            if (p.getQuantity() > 0) {
+                products.add(p);
+                totalUnits += p.getQuantity();
+            }
+        }
 
-	    // Check if inventory is empty
-	    if (products.isEmpty()) {
-	        System.out.println("No products currently in stock.");
-	        return;
-	    }
+        // Check if inventory is empty
+        if (products.isEmpty()) {
+            System.out.println("No products currently in stock.");
+            return;
+        }
 
-	    // Sort products by ID
-	    Collections.sort(products, Comparator.comparing(Product::getId));
+        // Sort products by ID
+        Collections.sort(products, Comparator.comparing(Product::getId));
 
-	    // Display inventory summary
-	    System.out.println("Products currently in stock: " + products.size());
-	    System.out.println("Total units available: " + totalUnits);
-	    System.out.println();
+        // Display inventory summary
+        System.out.println("Products currently in stock: " + products.size());
+        System.out.println("Total units available: " + totalUnits);
+        System.out.println();
 
-	    // Display products in pages of 10
-	    int pageSize = 10;
-	    int totalPages = (int) Math.ceil((double) products.size() / pageSize);
+        // Display products in pages of 10
+        int pageSize = 10;
+        int totalPages = (int) Math.ceil((double) products.size() / pageSize);
 
-	    for (int i = 0; i < products.size(); i++) {
+        for (int i = 0; i < products.size(); i++) {
 
-	        // Display table header at the beginning of each page
-	        if (i % pageSize == 0) {
-	            int currentPage = (i / pageSize) + 1;
+            // Display table header at the beginning of each page
+            if (i % pageSize == 0) {
+                int currentPage = (i / pageSize) + 1;
 
-	            System.out.println("Page " + currentPage + " of " + totalPages);
-	            System.out.printf("%-12s %-35s %-22s %-10s %-10s%n",
-	                    "Product ID", "Name", "Category", "Price", "Quantity");
+                System.out.println("Page " + currentPage + " of " + totalPages);
+                System.out.printf("%-12s %-35s %-22s %-10s %-10s%n",
+                        "Product ID", "Name", "Category", "Price", "Quantity");
 
-	            System.out.println("------------------------------------------------------------------------------------------");
-	        }
+                System.out.println(
+                        "------------------------------------------------------------------------------------------");
+            }
 
-	        Product p = products.get(i);
+            Product p = products.get(i);
 
-	        System.out.printf("%-12s %-35s %-22s $%-9.2f %-10d%n",
-	                p.getId(),
-	                p.getName(),
-	                p.getCategory(),
-	                p.getPrice(),
-	                p.getQuantity());
+            System.out.printf("%-12s %-35s %-22s $%-9.2f %-10d%n",
+                    p.getId(),
+                    p.getName(),
+                    p.getCategory(),
+                    p.getPrice(),
+                    p.getQuantity());
 
-	        // Pause after every 10 products
-	        if ((i + 1) % pageSize == 0 && i + 1 < products.size()) {
-	            System.out.println();
-	            System.out.print("Press Enter to view the next page (or Q to quit): ");
+            // Pause after every 10 products
+            if ((i + 1) % pageSize == 0 && i + 1 < products.size()) {
+                System.out.println();
+                System.out.print("Press Enter to view the next page (or Q to quit): ");
 
-	            String input = scanner.nextLine().trim();
+                String input = scanner.nextLine().trim();
 
-	            if (input.equalsIgnoreCase("q")) {
-	                System.out.println("Inventory display closed.");
-	                return;
-	            }
+                if (input.equalsIgnoreCase("q")) {
+                    System.out.println("Inventory display closed.");
+                    return;
+                }
 
-	            System.out.println();
-	        }
-	    }
+                System.out.println();
+            }
+        }
 
-	    System.out.println();
-	    System.out.println("End of inventory.");
-	    System.out.println("Total products displayed: " + products.size());
-	}
+        System.out.println();
+        System.out.println("End of inventory.");
+        System.out.println("Total products displayed: " + products.size());
+    }
 
     /**
      * Authors: Leyi Jing, Dean Tumabcao
@@ -496,10 +585,10 @@ public class Inventory<T> {
      * Authors: Dean Tumabcao
      */
     public void changeProductCategory(HashMap<String, Product> productMap) {
+        System.out.println("CHANGE PRODUCT CATEGORY: ");
         System.out.print("Enter admin password: ");
         String key = scanner.nextLine();
         if (key.equals(password)) {
-            System.out.println("CHANGE PRODUCT CATEGORY: ");
             Product p = findProduct(productMap);
             if (p != null) {
                 System.out.println("Product '" + p.getName() + "' (" + p.getId() + ") belongs to category '"
