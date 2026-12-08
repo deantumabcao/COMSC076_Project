@@ -601,13 +601,13 @@ public class Inventory<T> {
                     field.append(character);
                 }
                 if (!closed || (index < line.length() && line.charAt(index) != '|')) {
-                    throw new IllegalArgumentException("Malformed quoted CSV field.");
+                    throw new IllegalArgumentException("Malformed quoted BSV field.");
                 }
             } else {
                 while (index < line.length() && line.charAt(index) != '|') {
                     char character = line.charAt(index++);
                     if (character == '"') {
-                        throw new IllegalArgumentException("Unexpected quotation mark in CSV field.");
+                        throw new IllegalArgumentException("Unexpected quotation mark in BSV field.");
                     }
                     field.append(character);
                 }
@@ -643,12 +643,13 @@ public class Inventory<T> {
                     continue;
                 }
                 try {
-                    List<String> fields = parseRow(line);// get string values
+                    List<String> fields = parseRow(line);// get string values delimited by |
                     if (fields.size() != 5) {
                         throw new IllegalArgumentException("Expected five fields");
                     }
-                    loaded.productMap.put(fields.get(1), new Product(fields.get(1), fields.get(0), fields.get(2),
-                            new BigDecimal(fields.get(3).strip()), Integer.parseInt(fields.get(4).strip())));
+                    Product p = new Product(fields.get(1), fields.get(0), fields.get(2),
+                            new BigDecimal(fields.get(3).strip()), Integer.parseInt(fields.get(4).strip()));
+                    loaded.productMap.put(fields.get(1), p);
                 } catch (IllegalArgumentException error) {
                     throw new IOException("Line " + lineNumber + ": " + error.getMessage(), error);
                 }
