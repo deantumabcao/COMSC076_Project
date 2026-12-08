@@ -64,9 +64,9 @@ public class Inventory<T> {
                     break;
                 case "4":
                     System.out.println();
-                    try{
-                    inventory.sellProduct();
-                    }catch (IllegalArgumentException e){
+                    try {
+                        inventory.sellProduct();
+                    } catch (IllegalArgumentException e) {
                         System.out.println("Error: Units exceeds units available.");
                     }
                     break;
@@ -84,15 +84,15 @@ public class Inventory<T> {
                     break;
                 case "8":
                     System.out.println();
-                    inventory.clear();
-                    break;
-                case "9":
-                    System.out.println();
                     try {
                         inventory.saveData(path);
                     } catch (IOException e) {
                         System.out.println("Error: Failed to load data file 'inventory.txt': " + e.getMessage());
                     }
+                    break;
+                case "9":
+                    System.out.println();
+                    inventory.clearInventory();
                     break;
                 case "help":
                     System.out.println("""
@@ -344,9 +344,14 @@ public class Inventory<T> {
     /**
      * Authors: Dean Tumabcao
      */
-    public void clear() {
-        productMap.clear();
-        System.out.println("Successfully removed all products in inventory");
+    public void clearInventory() {
+        System.out.println("CLEAR INVENTORY");
+        System.out.print("Confirm remove all products? (y/n): ");
+        String input = scanner.nextLine().strip().toLowerCase();
+        if (input.equals("y")) {
+            productMap.clear();
+            System.out.println("Successfully removed all products in inventory");
+        }
     }
 
     /**
@@ -502,7 +507,7 @@ public class Inventory<T> {
                 }
                 Product updatedProduct = replace(product, product.getCategory(), product.getQuantity() - amount);
 
-                System.out.println("Successfuly sold " + amount + " unit(s) of " + updatedProduct.getName() + " ("
+                System.out.println("Successfully sold " + amount + " unit(s) of " + updatedProduct.getName() + " ("
                         + updatedProduct.getId() + "). " + updatedProduct.getQuantity() + " unit(s) left.");
             } else {
                 System.out.println("Error: Product ID '" + id + "' cannot be found.");
@@ -671,6 +676,7 @@ public class Inventory<T> {
 
     /**
      * Authors: Gregorio Pena
+     * Returns list of strings from line
      */
     private static List<String> parseRow(String line) {
         List<String> fields = new ArrayList<>();
@@ -758,6 +764,7 @@ public class Inventory<T> {
          * create BufferedWriter
          * while readline not null, write
          */
+        System.out.println("SAVE INVENTORY");
         Path path = Path.of(pathStr);
 
         boolean save = false;
