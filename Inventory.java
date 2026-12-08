@@ -838,10 +838,10 @@ public class Inventory<T> {
         System.out.print("Enter admin password: ");
         String key = scanner.nextLine();
         if (key.equals(adminPassword)) {
-            Product p = searchProduct(productMap);
-            if (p != null) {
-                System.out.println("Product '" + p.getName() + "' (" + p.getId() + ") belongs to category '"
-                        + p.getCategory() + "'.");
+            Product product = searchProduct(productMap);
+            if (product != null) {
+                System.out.println("Product '" + product.getName() + "' (" + product.getId() + ") belongs to category '"
+                        + product.getCategory() + "'.");
                 String category = "";
                 while (true) {
                     System.out.print("Enter new product category: ");
@@ -857,8 +857,11 @@ public class Inventory<T> {
                         break;
                     }
                 }
-                p.setCategory(category);
-                printProduct(productMap, p.getId());
+                product.setCategory(category);
+                System.out
+                        .println("[OK] Changed category of product (" + product.getId() + " | " + product.getName() + " | " + product.getCategory() + " | $" + product.getPrice() + " | "
+                                + product.getQuantity()
+                                + " units).");
             }
         } else {
             System.out.println("Wrong password.");
