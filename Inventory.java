@@ -23,8 +23,8 @@ import java.nio.file.StandardCopyOption;
 public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
 
-    private HashMap<String, Product> productMap = new HashMap<>(); // Hashmap for products
-    private String password = "codingrocks";
+    private HashMap<String, Product> productMap = new HashMap<>(); // key, value pairs for product inventory
+    private String adminPassword = "codingrocks";
 
     /**
      * Authors: Dean Tumabcao, Gregorio Pena
@@ -64,7 +64,11 @@ public class Inventory<T> {
                     break;
                 case "4":
                     System.out.println();
+                    try{
                     inventory.sellProduct();
+                    }catch (IllegalArgumentException e){
+                        System.out.println("Error: Units exceeds units available.");
+                    }
                     break;
                 case "5":
                     System.out.println();
@@ -94,7 +98,7 @@ public class Inventory<T> {
                     System.out.println("""
                             Commands:
                             1\tAdd product
-                            2\tRemove product 
+                            2\tRemove product
                             3\tSearch for product
                             4\tSell product
                             5\tRestock product
@@ -102,10 +106,10 @@ public class Inventory<T> {
                             7\tChange product category
                             8\tSave inventory file
                             9\tClear inventory
-                            exit\tExit program
+                            0\tExit program
                             """);
                     break;
-                case "exit":
+                case "0":
                     running = false;
                     break;
                 case "":
@@ -116,7 +120,7 @@ public class Inventory<T> {
                     break;
             }
         }
-        System.out.println("PROGRAM EXIT");
+        System.out.println("EXIT PROGRAM");
         scanner.close();
     }
 
@@ -444,8 +448,68 @@ public class Inventory<T> {
     /**
      * Authors: Gregorio Pena
      */
-    public void sellProduct() {
+    private Product replace(Product original, String category, int quantity) {
+        Product updated = new Product(original.getId(), original.getName(), category, original.getPrice(), quantity);
+        productMap.put(original.getId(), updated);
+        return updated;
+    }
 
+    /**
+     * Authors: Gregorio Pena, Dean Tumabcao
+     */
+    public void sellProduct() {
+        System.out.println("SELL PRODUCT");
+        String idLetters = "";
+        while (true) {
+            System.out.print("Enter ID 4-letter code (ex. OFFC): ");
+            idLetters = scanner.nextLine().strip().toUpperCase();
+
+            if (idLetters.matches(".*\\d.*")) {
+                System.out.println("Error: Input cannot have numbers");
+            } else if (idLetters.matches(".*[^A-Z].*")) {
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idLetters.matches("^[A-Z]{4}$")) {
+                System.out.println("Error: Input has to be exactly 4 letters");
+            } else {
+                break;
+            }
+        }
+        String idNumbers = "";
+        while (true) {
+            System.out.print("Enter ID 3-digit code (ex. 017): ");
+            idNumbers = scanner.nextLine().strip();
+
+            if (idNumbers.matches(".*[a-zA-Z].*")) {
+                System.out.println("Error: Input cannot have letters");
+            } else if (idNumbers.matches(".*[^0-9].*")) {
+                System.out.println("Error: Input cannot have symbols/spaces");
+            } else if (!idNumbers.matches("^\\d{3}$")) {
+                System.out.println("Error: Input has to be exactly 3 digits");
+            } else {
+                break;
+            }
+        }
+
+        String id = idLetters + "-" + idNumbers;
+        System.out.print("Enter Product Units to sell: ");
+        int amount = Integer.parseInt(scanner.nextLine().strip());
+
+        if (amount > 0) {
+            Product product = productMap.get(id);
+            if (product != null) {
+                if (amount > product.getQuantity()) {
+                    throw new IllegalArgumentException("Only " + product.getQuantity() + " unit(s) available.");
+                }
+                Product updatedProduct = replace(product, product.getCategory(), product.getQuantity() - amount);
+
+                System.out.println("Successfuly sold " + amount + " unit(s) of " + updatedProduct.getName() + " ("
+                        + updatedProduct.getId() + "). " + updatedProduct.getQuantity() + " unit(s) left.");
+            } else {
+                System.out.println("Error: Product ID '" + id + "' cannot be found.");
+            }
+        } else {
+            System.out.println("Error: Units cannot be negative");
+        }
     }
 
     /**
@@ -746,7 +810,7 @@ public class Inventory<T> {
         System.out.println("CHANGE PRODUCT CATEGORY: ");
         System.out.print("Enter admin password: ");
         String key = scanner.nextLine();
-        if (key.equals(password)) {
+        if (key.equals(adminPassword)) {
             Product p = findProduct(productMap);
             if (p != null) {
                 System.out.println("Product '" + p.getName() + "' (" + p.getId() + ") belongs to category '"
