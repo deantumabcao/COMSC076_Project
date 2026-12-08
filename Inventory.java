@@ -8,13 +8,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
@@ -23,14 +27,18 @@ public class Inventory<T> {
     private String password = "codingrocks";
 
     /**
-     * Authors: Dean Tumabcao
+     * Authors: Dean Tumabcao, Gregorio Pena
      */
     public static void main(String[] args) {
         System.out.println("INVENTORY MANAGEMENT SYSTEM");
+        System.out.println("1 Add product | 2 Remove product | 3 Search for product | 4 Sell product");
+        System.out.println("5 Restock product | 6 View product | 7 Change product category");
+        System.out.println("8 Save inventory file | 9 Clear inventory | 0 Exit");
 
         Inventory<Product> inventory = new Inventory<>();
+        String path = "inventory.txt";
         try {
-            inventory.loadData("inventory.txt");
+            inventory.loadData(path);
         } catch (IOException e) {
             System.out.println("Error: Failed to load data file 'inventory.txt': " + e.getMessage());
         }
@@ -38,52 +46,62 @@ public class Inventory<T> {
         boolean running = true;
         while (running) {
             System.out.println();
-            System.out.print("Enter command: ");// prompt command
+            System.out.print(">> Enter command: ");// prompt command
 
-            String command = scanner.nextLine().trim().toLowerCase();
-            switch (command) {
-                case "add":
+            String command = scanner.nextLine().strip().toLowerCase();
+            switch (command) {// commands
+                case "1":
                     System.out.println();
                     inventory.addProduct();
                     break;
-                case "remove":
+                case "2":
                     System.out.println();
                     inventory.removeProduct();
                     break;
-                case "search":
+                case "3":
                     System.out.println();
-                    inventory.searchProduct(inventory.productMap);
+                    inventory.searchProduct();
                     break;
-                case "sell":
+                case "4":
                     System.out.println();
                     inventory.sellProduct();
                     break;
-                case "restock":
+                case "5":
                     System.out.println();
                     inventory.restockProduct();
                     break;
-                case "view":
+                case "6":
                     System.out.println();
                     inventory.viewProducts();
                     break;
-                case "cat":
+                case "7":
                     System.out.println();
-                    inventory.changeProductCategory(inventory.productMap);
+                    inventory.changeProductCategory();
                     break;
-                case "save":
+                case "8":
                     System.out.println();
-                    inventory.saveData();
+                    inventory.clear();
+                    break;
+                case "9":
+                    System.out.println();
+                    try {
+                        inventory.saveData(path);
+                    } catch (IOException e) {
+                        System.out.println("Error: Failed to load data file 'inventory.txt': " + e.getMessage());
+                    }
                     break;
                 case "help":
                     System.out.println("""
                             Commands:
-                            view\tView product of inventory
-                            add\tAdd product to inventory
-                            remove\tRemoves product from inventory
-                            search\tSearch for product in inventory
-                            sell\tSell product from inventory
-                            restock\tRestock product of inventory
-                            cat\tChange product category
+                            1\tAdd product
+                            2\tRemove product 
+                            3\tSearch for product
+                            4\tSell product
+                            5\tRestock product
+                            6\tView product
+                            7\tChange product category
+                            8\tSave inventory file
+                            9\tClear inventory
                             exit\tExit program
                             """);
                     break;
@@ -110,7 +128,7 @@ public class Inventory<T> {
 
         // Product name input (add)
         System.out.print("Enter Product Name: ");
-        String nameInput = scanner.nextLine().trim();
+        String nameInput = scanner.nextLine().strip();
         if (nameInput.isEmpty()) {
             System.out.println("Error: Product name cannot be blank");
             return;
@@ -124,13 +142,13 @@ public class Inventory<T> {
                         + w.substring(1).toLowerCase() + " ";
             }
         }
-        name = name.trim();
+        name = name.strip();
 
         // Product 4-letter code input (add)
         String idLetters = "";
         while (true) {
             System.out.print("Enter ID 4-letter code (ex. OFFC): ");
-            idLetters = scanner.nextLine().trim().toUpperCase();
+            idLetters = scanner.nextLine().strip().toUpperCase();
 
             if (idLetters.matches(".*\\d.*")) {
                 System.out.println("Error: Input cannot have numbers");
@@ -147,7 +165,7 @@ public class Inventory<T> {
         String idNumbers = "";
         while (true) {
             System.out.print("Enter ID 3-digit code (ex. 017): ");
-            idNumbers = scanner.nextLine().trim();
+            idNumbers = scanner.nextLine().strip();
 
             if (idNumbers.matches(".*[a-zA-Z].*")) {
                 System.out.println("Error: Input cannot have letters");
@@ -174,7 +192,7 @@ public class Inventory<T> {
         String category = "";
         while (true) {
             System.out.print("Enter Category: ");
-            String categoryInput = scanner.nextLine().trim();
+            String categoryInput = scanner.nextLine().strip();
 
             if (categoryInput.matches(".*\\d.*")) {
                 System.out.println("Error: Category cannot contain numbers");
@@ -192,7 +210,7 @@ public class Inventory<T> {
         while (price.compareTo(BigDecimal.ZERO) < 0) {
             System.out.print("Enter Price: $");
             try {
-                price = new BigDecimal(scanner.nextLine().trim());
+                price = new BigDecimal(scanner.nextLine().strip());
                 if (price.compareTo(BigDecimal.ZERO) < 0) {
                     System.out.println("Error: Price cannot be negative");
                 }
@@ -207,7 +225,7 @@ public class Inventory<T> {
         while (quantity < 0) {
             System.out.print("Enter Quantity in Stock: ");
             try {
-                quantity = Integer.parseInt(scanner.nextLine().trim());
+                quantity = Integer.parseInt(scanner.nextLine().strip());
                 if (quantity < 0) {
                     System.out.println("Error: Quantity cannot be negative.");
                 }
@@ -234,7 +252,7 @@ public class Inventory<T> {
         System.out.println("2. Remove by Product Name");
         System.out.print("Option: ");
 
-        String option = scanner.nextLine().trim();
+        String option = scanner.nextLine().strip();
 
         if (option.equals("1")) {
 
@@ -242,7 +260,7 @@ public class Inventory<T> {
             String idLetters = "";
             while (true) {
                 System.out.print("Enter ID 4-letter code (ex. OFFC): ");
-                idLetters = scanner.nextLine().trim().toUpperCase();
+                idLetters = scanner.nextLine().strip().toUpperCase();
 
                 if (idLetters.matches(".*\\d.*")) {
                     System.out.println("Error: Input cannot have numbers");
@@ -259,7 +277,7 @@ public class Inventory<T> {
             String idNumbers = "";
             while (true) {
                 System.out.print("Enter ID 3-digit code (ex. 017): ");
-                idNumbers = scanner.nextLine().trim();
+                idNumbers = scanner.nextLine().strip();
 
                 if (idNumbers.matches(".*[a-zA-Z].*")) {
                     System.out.println("Error: Input cannot have letters");
@@ -288,7 +306,7 @@ public class Inventory<T> {
 
             // Product name input (remove)
             System.out.print("Enter product name to remove: ");
-            String nameSearch = scanner.nextLine().trim();
+            String nameSearch = scanner.nextLine().strip();
 
             if (nameSearch.isEmpty()) {
                 System.out.println("Error: Product name cannot be blank");
@@ -305,9 +323,10 @@ public class Inventory<T> {
             }
 
             if (idSearch != null) {
-                productMap.remove(idSearch);
+                Product removedProduct = productMap.remove(idSearch);
                 System.out
-                        .println("Successfully removed product '" + nameSearch + "' (" + idSearch + ") from inventory");
+                        .println("Successfully removed product '" + removedProduct.getName() + "' ("
+                                + removedProduct.getId() + ") from inventory");
             } else {
                 System.out.println("Error: Product name '" + nameSearch
                         + "' cannot be found");
@@ -319,14 +338,22 @@ public class Inventory<T> {
     }
 
     /**
+     * Authors: Dean Tumabcao
+     */
+    public void clear() {
+        productMap.clear();
+        System.out.println("Successfully removed all products in inventory");
+    }
+
+    /**
      * Authors: Gregorio Pena, Dean Tumabcao
      */
-    public void searchProduct(HashMap<String, Product> productMap) {
+    public void searchProduct() {
         System.out.println("SEARCH PRODUCT: ");
         String idLetters = "";
         while (true) {
             System.out.print("Enter ID 4-letter code (ex. OFFC): ");
-            idLetters = scanner.nextLine().trim().toUpperCase();
+            idLetters = scanner.nextLine().strip().toUpperCase();
 
             if (idLetters.matches(".*\\d.*")) {
                 System.out.println("Error: Input cannot have numbers");
@@ -341,7 +368,7 @@ public class Inventory<T> {
         String idNumbers = "";
         while (true) {
             System.out.print("Enter ID 3-digit code (ex. 017): ");
-            idNumbers = scanner.nextLine().trim();
+            idNumbers = scanner.nextLine().strip();
 
             if (idNumbers.matches(".*[a-zA-Z].*")) {
                 System.out.println("Error: Input cannot have letters");
@@ -366,7 +393,7 @@ public class Inventory<T> {
      * Authors: Gregorio Pena, Dean Tumabcao
      */
     public void searchProduct(HashMap<String, Product> productMap, String id) {
-        id = id.trim().toUpperCase();
+        id = id.strip().toUpperCase();
         Product p = productMap.get(id);
         if (p != null) {
             System.out.println("Product: " + p.getId() + " | " + p.getName() + " | " + p.getCategory() + " | "
@@ -382,7 +409,7 @@ public class Inventory<T> {
         String idLetters = "";
         while (true) {
             System.out.print("Enter ID 4-letter code (ex. OFFC): ");
-            idLetters = scanner.nextLine().trim().toUpperCase();
+            idLetters = scanner.nextLine().strip().toUpperCase();
 
             if (idLetters.matches(".*\\d.*")) {
                 System.out.println("Error: Input cannot have numbers");
@@ -397,7 +424,7 @@ public class Inventory<T> {
         String idNumbers = "";
         while (true) {
             System.out.print("Enter ID 3-digit code (ex. 017): ");
-            idNumbers = scanner.nextLine().trim();
+            idNumbers = scanner.nextLine().strip();
 
             if (idNumbers.matches(".*[a-zA-Z].*")) {
                 System.out.println("Error: Input cannot have letters");
@@ -431,7 +458,7 @@ public class Inventory<T> {
         String idLetters = "";
         while (true) {
             System.out.print("Enter ID 4-letter code (ex. OFFC): ");
-            idLetters = scanner.nextLine().trim().toUpperCase();
+            idLetters = scanner.nextLine().strip().toUpperCase();
 
             if (idLetters.matches(".*\\d.*")) {
                 System.out.println("Error: Input cannot have numbers");
@@ -446,7 +473,7 @@ public class Inventory<T> {
         String idNumbers = "";
         while (true) {
             System.out.print("Enter ID 3-digit code (ex. 017): ");
-            idNumbers = scanner.nextLine().trim();
+            idNumbers = scanner.nextLine().strip();
 
             if (idNumbers.matches(".*[a-zA-Z].*")) {
                 System.out.println("Error: Input cannot have letters");
@@ -475,7 +502,7 @@ public class Inventory<T> {
             System.out.print("Enter quantity to restock: ");
 
             try {
-                amount = Integer.parseInt(scanner.nextLine().trim());
+                amount = Integer.parseInt(scanner.nextLine().strip());
 
                 if (amount <= 0) {
                     System.out.println("Error: Restock quantity must be greater than 0.");
@@ -562,7 +589,7 @@ public class Inventory<T> {
                 System.out.println();
                 System.out.print("Press Enter to view the next page (or Q to quit): ");
 
-                String input = scanner.nextLine().trim();
+                String input = scanner.nextLine().strip();
 
                 if (input.equalsIgnoreCase("q")) {
                     System.out.println("Inventory display closed.");
@@ -623,15 +650,15 @@ public class Inventory<T> {
     /**
      * Authors: Leyi Jing, Gregorio Pena, Dean Tumabcao
      */
-    public void loadData(String path) throws IOException {
+    public void loadData(String pathStr) throws IOException {
         /**
          * create BufferedReader
          * while readline not null, read
          */
-        Inventory<Product> loaded = new Inventory<>();
-        try (BufferedReader reader = Files.newBufferedReader(Path.of(path))) {// use BufferedReader over
-                                                                              // FileReader/PrintReader as
-                                                                              // handling bulk data
+        HashMap<String, Product> loadedProducts = new HashMap<>();
+        try (BufferedReader reader = Files.newBufferedReader(Path.of(pathStr))) {// use BufferedReader over
+                                                                                 // FileReader/PrintReader as
+                                                                                 // handling bulk data
 
             int lineNumber = 0;
             for (String line; (line = reader.readLine()) != null;) {// read lines
@@ -649,30 +676,73 @@ public class Inventory<T> {
                     }
                     Product p = new Product(fields.get(1), fields.get(0), fields.get(2),
                             new BigDecimal(fields.get(3).strip()), Integer.parseInt(fields.get(4).strip()));
-                    loaded.productMap.put(fields.get(1), p);
+                    loadedProducts.put(fields.get(0), p);
                 } catch (IllegalArgumentException error) {
                     throw new IOException("Line " + lineNumber + ": " + error.getMessage(), error);
                 }
             }
         }
-        productMap = loaded.productMap;
-        System.out.println("Successfully loaded data file " + path);
+        productMap = loadedProducts;
+        System.out.println("Successfully loaded data file " + pathStr);
     }
 
     /**
      * Authors: Leyi Jing, Dean Tumabcao
      */
-    public void saveData() {
+    public void saveData(String pathStr) throws IOException {
         /**
          * create BufferedWriter
          * while readline not null, write
          */
+        Path path = Path.of(pathStr);
+
+        boolean save = false;
+        if (Files.exists(path)) {
+            System.out.print("Replace existing file? (y/n): ");
+            String input = scanner.nextLine().strip().toLowerCase();
+            if (input.equals("y")) {
+                save = true;
+            }
+        } else {
+            save = true;
+        }
+
+        if (save) {
+            Path target = path.toAbsolutePath();
+            Path directory = target.getParent();
+            if (directory == null || !Files.isDirectory(directory)) {
+                throw new IOException("Choose a save file inside an existing directory.");
+            }
+            if (Files.isDirectory(target)) {
+                throw new IOException("Choose a file name. That path is a directory.");
+            }
+            Path temporary = Files.createTempFile(directory, "inventory-", ".tmp");
+            try {
+                try (BufferedWriter writer = Files.newBufferedWriter(temporary, StandardCharsets.UTF_8)) {
+                    for (Product product : productMap.values()) {
+                        writer.write(product.getId() + "|" + product.getName() + "|"
+                                + product.getCategory() + "|" + product.getPrice() + "|" + product.getQuantity());
+                        writer.newLine();
+                    }
+                }
+                try {
+                    Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING,
+                            StandardCopyOption.ATOMIC_MOVE);
+                } catch (AtomicMoveNotSupportedException error) {
+                    Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
+                }
+                System.out
+                        .println("Successfully saved inventory as file " + pathStr);
+            } finally {
+                Files.deleteIfExists(temporary);
+            }
+        }
     }
 
     /**
      * Authors: Dean Tumabcao
      */
-    public void changeProductCategory(HashMap<String, Product> productMap) {
+    public void changeProductCategory() {
         System.out.println("CHANGE PRODUCT CATEGORY: ");
         System.out.print("Enter admin password: ");
         String key = scanner.nextLine();
@@ -684,7 +754,7 @@ public class Inventory<T> {
                 String category = "";
                 while (true) {
                     System.out.print("Enter new product Category: ");
-                    String categoryInput = scanner.nextLine().trim();
+                    String categoryInput = scanner.nextLine().strip();
 
                     if (categoryInput.matches(".*\\d.*")) {
                         System.out.println("Error: Category cannot contain numbers");
