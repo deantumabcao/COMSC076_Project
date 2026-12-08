@@ -30,7 +30,7 @@ public class Inventory<T> {
 
         Inventory<Product> inventory = new Inventory<>();
         try {
-            inventory.loadData("inventory copy.txt");
+            inventory.loadData("inventory.txt");
         } catch (IOException e) {
             System.out.println("Error: Failed to load data file 'inventory.txt': " + e.getMessage());
         }
@@ -630,8 +630,8 @@ public class Inventory<T> {
          */
         Inventory<Product> loaded = new Inventory<>();
         try (BufferedReader reader = Files.newBufferedReader(Path.of(path))) {// use BufferedReader over
-                                                                                         // FileReader/PrintReader as
-                                                                                         // handling bulk data
+                                                                              // FileReader/PrintReader as
+                                                                              // handling bulk data
 
             int lineNumber = 0;
             for (String line; (line = reader.readLine()) != null;) {// read lines
@@ -647,17 +647,15 @@ public class Inventory<T> {
                     if (fields.size() != 5) {
                         throw new IllegalArgumentException("Expected five fields");
                     }
-                    if (loaded.productMap.containsKey(fields.get(1))) {
-                        loaded.productMap.put(fields.get(1), new Product(fields.get(1), fields.get(0), fields.get(2),
-                                new BigDecimal(fields.get(3).strip()), Integer.parseInt(fields.get(4).strip())));
-                    }
+                    loaded.productMap.put(fields.get(1), new Product(fields.get(1), fields.get(0), fields.get(2),
+                            new BigDecimal(fields.get(3).strip()), Integer.parseInt(fields.get(4).strip())));
                 } catch (IllegalArgumentException error) {
                     throw new IOException("Line " + lineNumber + ": " + error.getMessage(), error);
                 }
             }
         }
         productMap = loaded.productMap;
-        System.out.println("Successfully loaded data file "+path);
+        System.out.println("Successfully loaded data file " + path);
     }
 
     /**
