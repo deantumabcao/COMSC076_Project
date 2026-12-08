@@ -10,7 +10,6 @@ import java.util.Scanner;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,8 +19,7 @@ import java.nio.file.Path;
 public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
 
-    private static HashMap<String, Product> productMap = new HashMap<>(); // Hashmap for products
-    private static Inventory<Product> inventory = new Inventory<>();
+    private HashMap<String, Product> productMap = new HashMap<>(); // Hashmap for products
     private String password = "codingrocks";
 
     /**
@@ -29,6 +27,14 @@ public class Inventory<T> {
      */
     public static void main(String[] args) {
         System.out.println("INVENTORY MANAGEMENT SYSTEM");
+
+        Inventory<Product> inventory = new Inventory<>();
+        try {
+            inventory.loadData();
+            System.out.println("Successfully loaded data file 'inventory.txt'");
+        } catch (IOException e) {
+            System.out.println("Error: Failed to load data file 'inventory.txt': " + e.getMessage());
+        }
 
         boolean running = true;
         while (running) {
@@ -47,7 +53,7 @@ public class Inventory<T> {
                     break;
                 case "search":
                     System.out.println();
-                    inventory.searchProduct(productMap);
+                    inventory.searchProduct(inventory.productMap);
                     break;
                 case "sell":
                     System.out.println();
@@ -63,7 +69,7 @@ public class Inventory<T> {
                     break;
                 case "cat":
                     System.out.println();
-                    inventory.changeProductCategory(productMap);
+                    inventory.changeProductCategory(inventory.productMap);
                     break;
                 case "save":
                     System.out.println();
@@ -184,11 +190,11 @@ public class Inventory<T> {
 
         // Product price input
         BigDecimal price = BigDecimal.valueOf(-1);
-        while (price.compareTo(BigDecimal.ZERO)<0) {
+        while (price.compareTo(BigDecimal.ZERO) < 0) {
             System.out.print("Enter Price: $");
             try {
                 price = new BigDecimal(scanner.nextLine().trim());
-                if (price.compareTo(BigDecimal.ZERO)<0) {
+                if (price.compareTo(BigDecimal.ZERO) < 0) {
                     System.out.println("Error: Price cannot be negative");
                 }
             } catch (NumberFormatException e) {
@@ -573,6 +579,9 @@ public class Inventory<T> {
         System.out.println("Total products displayed: " + products.size());
     }
 
+    /**
+     * Authors: Gregorio Pena
+     */
     private static List<String> parseRow(String line) {
         List<String> fields = new ArrayList<>();
         int index = 0;
@@ -592,11 +601,11 @@ public class Inventory<T> {
                     }
                     field.append(character);
                 }
-                if (!closed || (index < line.length() && line.charAt(index) != ',')) {
+                if (!closed || (index < line.length() && line.charAt(index) != '|')) {
                     throw new IllegalArgumentException("Malformed quoted CSV field.");
                 }
             } else {
-                while (index < line.length() && line.charAt(index) != ',') {
+                while (index < line.length() && line.charAt(index) != '|') {
                     char character = line.charAt(index++);
                     if (character == '"') {
                         throw new IllegalArgumentException("Unexpected quotation mark in CSV field.");
@@ -608,22 +617,25 @@ public class Inventory<T> {
             if (index == line.length()) {
                 return fields;
             }
-            index++; // Skip the comma, including when the next field is empty.
+            index++; // Skip the bar, including when the next field is empty.
         }
     }
-    
+
     /**
      * Authors: Leyi Jing, Gregorio Pena, Dean Tumabcao
      */
-    public void loadData() {
+    public void loadData() throws IOException {
         /**
          * create BufferedReader
          * while readline not null, read
-        */
-        try (BufferedReader reader = Files.newBufferedReader(Path.of("inventory.txt"))) {//use BufferedReader over FileReader/PrintReader as handling bulk data
-            Inventory<Product> loaded = new Inventory<>();
+         */
+        Inventory<Product> loaded = new Inventory<>();
+        try (BufferedReader reader = Files.newBufferedReader(Path.of("inventory.txt"))) {// use BufferedReader over
+                                                                                         // FileReader/PrintReader as
+                                                                                         // handling bulk data
+
             int lineNumber = 0;
-            for (String line; (line = reader.readLine()) != null; ) {//read lines
+            for (String line; (line = reader.readLine()) != null;) {// read lines
                 lineNumber++;
                 if (lineNumber == 1 && line.startsWith("\uFEFF")) {
                     line = line.substring(1);
@@ -632,18 +644,21 @@ public class Inventory<T> {
                     continue;
                 }
                 try {
-                    List<String> fields = parseRow(line);//get string values
+                    List<String> fields = parseRow(line);// get string values
                     if (fields.size() != 5) {
                         throw new IllegalArgumentException("Expected five CSV fields.");
                     }
-                    loaded.addProduct(new Product(fields.get(1), fields.get(0), fields.get(2),
-                            new BigDecimal(fields.get(3).strip()), Integer.parseInt(fields.get(4).strip())));
+                    if (loaded.productMap.containsKey(fields.get(1))) {
+                        loaded.productMap.put(fields.get(1), new Product(fields.get(1), fields.get(0), fields.get(2),
+                                new BigDecimal(fields.get(3).strip()), Integer.parseInt(fields.get(4).strip())));
+                    }
                 } catch (IllegalArgumentException error) {
                     throw new IOException("Line " + lineNumber + ": " + error.getMessage(), error);
                 }
             }
         }
-        products = loaded.products;
+        productMap = loaded.productMap;
+        System.out.println(productMap);
     }
 
     /**
