@@ -864,7 +864,7 @@ public class Inventory<T> {
                                 + " units).");
             }
         } else {
-            System.out.println("Wrong password.");
+            System.out.println("[INFO] Incorrect password.");
         }
     }
 }
