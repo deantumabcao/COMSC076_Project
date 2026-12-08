@@ -4,12 +4,18 @@ Course: COMSC76
 Creation Date: 12/1/2026
 */
 
-import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Scanner;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.nio.file.Path;
 
 public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
@@ -568,17 +574,46 @@ public class Inventory<T> {
     }
 
     /**
-     * Authors: Leyi Jing, Dean Tumabcao
+     * Authors: Leyi Jing, Gregorio Pena, Dean Tumabcao
      */
     public void loadData() {
-
+        /**
+         * create BufferedReader
+         * while readline not null, read
+        */
+        try (BufferedReader reader = Files.newBufferedReader(Path.of("inventory.txt"))) {
+            int lineNumber = 0;
+            for (String line; (line = reader.readLine()) != null; ) {
+                lineNumber++;
+                if (lineNumber == 1 && line.startsWith("\uFEFF")) {
+                    line = line.substring(1);
+                }
+                if (line.isBlank()) {
+                    continue;
+                }
+                try {
+                    List<String> fields = parseRow(line);
+                    if (fields.size() != 5) {
+                        throw new IllegalArgumentException("Expected five CSV fields.");
+                    }
+                    inventory.addProduct(new Product(fields.get(1), fields.get(0), fields.get(2),
+                            new BigDecimal(fields.get(3).strip()), Integer.parseInt(fields.get(4).strip())));
+                } catch (IllegalArgumentException error) {
+                    throw new IOException("Line " + lineNumber + ": " + error.getMessage(), error);
+                }
+            }
+        }
+        products = loaded.products;
     }
 
     /**
      * Authors: Leyi Jing, Dean Tumabcao
      */
     public void saveData() {
-        File f = new File("inventory.txt");
+        /**
+         * create BufferedWriter
+         * while readline not null, write
+         */
     }
 
     /**
