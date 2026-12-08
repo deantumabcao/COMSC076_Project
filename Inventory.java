@@ -183,17 +183,17 @@ public class Inventory<T> {
         }
 
         // Product price input
-        double price = -1;
-        while (price < 0) {
+        BigDecimal price = BigDecimal.valueOf(-1);
+        while (price.compareTo(BigDecimal.ZERO)<0) {
             System.out.print("Enter Price: $");
             try {
-                price = Double.parseDouble(scanner.nextLine().trim());
-                if (price < 0) {
+                price = new BigDecimal(scanner.nextLine().trim());
+                if (price.compareTo(BigDecimal.ZERO)<0) {
                     System.out.println("Error: Price cannot be negative");
                 }
             } catch (NumberFormatException e) {
                 System.out.println("Error: Input can only contain numbers");
-                price = -1;
+                price = BigDecimal.valueOf(-1);
             }
         }
 
@@ -573,6 +573,45 @@ public class Inventory<T> {
         System.out.println("Total products displayed: " + products.size());
     }
 
+    private static List<String> parseRow(String line) {
+        List<String> fields = new ArrayList<>();
+        int index = 0;
+        while (true) {
+            StringBuilder field = new StringBuilder();
+            if (index < line.length() && line.charAt(index) == '"') {
+                index++;
+                boolean closed = false;
+                while (index < line.length()) {
+                    char character = line.charAt(index++);
+                    if (character == '"') {
+                        if (index == line.length() || line.charAt(index) != '"') {
+                            closed = true;
+                            break;
+                        }
+                        index++;
+                    }
+                    field.append(character);
+                }
+                if (!closed || (index < line.length() && line.charAt(index) != ',')) {
+                    throw new IllegalArgumentException("Malformed quoted CSV field.");
+                }
+            } else {
+                while (index < line.length() && line.charAt(index) != ',') {
+                    char character = line.charAt(index++);
+                    if (character == '"') {
+                        throw new IllegalArgumentException("Unexpected quotation mark in CSV field.");
+                    }
+                    field.append(character);
+                }
+            }
+            fields.add(field.toString());
+            if (index == line.length()) {
+                return fields;
+            }
+            index++; // Skip the comma, including when the next field is empty.
+        }
+    }
+    
     /**
      * Authors: Leyi Jing, Gregorio Pena, Dean Tumabcao
      */
@@ -581,9 +620,10 @@ public class Inventory<T> {
          * create BufferedReader
          * while readline not null, read
         */
-        try (BufferedReader reader = Files.newBufferedReader(Path.of("inventory.txt"))) {
+        try (BufferedReader reader = Files.newBufferedReader(Path.of("inventory.txt"))) {//use BufferedReader over FileReader/PrintReader as handling bulk data
+            Inventory<Product> loaded = new Inventory<>();
             int lineNumber = 0;
-            for (String line; (line = reader.readLine()) != null; ) {
+            for (String line; (line = reader.readLine()) != null; ) {//read lines
                 lineNumber++;
                 if (lineNumber == 1 && line.startsWith("\uFEFF")) {
                     line = line.substring(1);
@@ -592,11 +632,11 @@ public class Inventory<T> {
                     continue;
                 }
                 try {
-                    List<String> fields = parseRow(line);
+                    List<String> fields = parseRow(line);//get string values
                     if (fields.size() != 5) {
                         throw new IllegalArgumentException("Expected five CSV fields.");
                     }
-                    inventory.addProduct(new Product(fields.get(1), fields.get(0), fields.get(2),
+                    loaded.addProduct(new Product(fields.get(1), fields.get(0), fields.get(2),
                             new BigDecimal(fields.get(3).strip()), Integer.parseInt(fields.get(4).strip())));
                 } catch (IllegalArgumentException error) {
                     throw new IOException("Line " + lineNumber + ": " + error.getMessage(), error);

@@ -4,14 +4,16 @@ Course: COMSC76
 Creation Date: 12/1/2026
 */
 
+import java.math.BigDecimal;
+
 public class Product {
     private String name;
     private String id;
     private String category;
-    private double price;
+    private BigDecimal price;
     private int quantity;
 
-    public Product(String name, String id, String category, double price, int quantity) {
+    public Product(String name, String id, String category, BigDecimal price, int quantity) {
         this.name = name;
         this.id = id;
         this.category = category;
@@ -36,10 +38,10 @@ public class Product {
     public void setCategory(String category) {
         this.category = category;
     }
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
     public int getQuantity() {
