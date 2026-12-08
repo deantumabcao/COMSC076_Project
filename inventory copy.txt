@@ -1,0 +1,200 @@
+ELEC-001|Wireless Mouse|Electronics|24.99
+ELEC-002|Mechanical Keyboard|Electronics|79.99|11
+ELEC-003|USB-C Hub|Computer Accessories|39.99|75
+ELEC-004|Laptop Stand|Computer Accessories|34.99|67
+ELEC-005|Bluetooth Speaker|Audio|49.99|62
+ELEC-006|Webcam|Electronics|59.99|40
+ELEC-007|Noise Cancelling Headphones|Audio|129.99|31
+ELEC-008|Portable SSD 1TB|Storage|89.99|144
+ELEC-009|USB Flash Drive 128GB|Storage|19.99|27
+ELEC-010|HDMI Cable|Computer Accessories|14.99|113
+HOME-011|Desk Lamp|Home & Office|29.99|13
+HOME-012|Office Chair|Furniture|189.99|12
+HOME-013|Standing Desk|Furniture|299.99|28
+HOME-014|Whiteboard|Office Supplies|44.99|60
+OFFC-015|Notebook|Office Supplies|6.99|64
+OFFC-016|Ballpoint Pens|Office Supplies|8.99|134
+OFFC-017|Stapler|Office Supplies|12.99|11
+OFFC-018|Printer Paper|Office Suplies|9.99|148
+OFFC-019|Calculator|Office Supplies|21.99|55
+OFFC-020|File Folders|Office Supplies|7.99|144
+LIFE-021|Water Bottle|Lifestyle|24.99|112
+LIFE-022|Travel Mug|Lifestyle|18.99|61
+LIFE-023|Backpack|Lifestyle|54.99|119
+LIFE-024|Umbrella|Lifestyle|16.99|76
+HOME-025|Desk Organizer|Home & Office|15.99|6
+HOME-026|Coffee Maker|Kitchen|69.99|45
+HOME-027|Electric Kettle|Kitchen|39.99|113
+LIFE-028|Lunch Box|Lifestyle|22.99|92
+ELEC-029|Phone Charger|Electronics|25.99|76
+ELEC-030|Wireless Charger|Electronics|32.99|44
+ELEC-031|Wireless Mouse Gen 2|Electronics|24.99|60
+ELEC-032|Mechanical Keyboard Gen 2|Electronics|79.99|91
+ELEC-033|USB-C Hub Gen 2|Computer Accessories|39.99|31
+ELEC-034|Laptop Stand Gen 2|Computer Accessories|34.99|28
+ELEC-035|Bluetooth Speaker Gen 2|Audio|49.99|102
+ELEC-036|Webcam Gen 2|Electronics|59.99|29
+ELEC-037|Noise Cancelling Headphones Gen 2|Audio|129.99|96
+ELEC-038|Portable SSD 1TB Gen 2|Storage|89.99|93
+ELEC-039|USB Flash Drive 128GB Gen 2|Storage|19.99|72
+ELEC-040|HDMI Cable Gen 2|Computer Accessories|14.99|16
+HOME-041|Desk Lamp Gen 2|Home & Office|29.99|122
+HOME-042|Office Chair Gen 2|Furniture|189.99|142
+HOME-043|Standing Desk Gen 2|Furniture|299.99|36
+HOME-044|Whiteboard Gen 2|Office Supplies|44.99|101
+OFFC-045|Notebook Gen 2|Office Supplies|6.99|25
+OFFC-046|Ballpoint Pens Gen 2|Office Supplies|8.99|146
+OFFC-047|Stapler Gen 2|Office Supplies|12.99|80
+OFFC-048|Printer Paper Gen 2|Office Supplies|9.99|97
+OFFC-049|Calculator Gen 2|Office Supplies|21.99|54
+OFFC-050|File Folders Gen 2|Office Supplies|7.99|22
+LIFE-051|Water Bottle Gen 2|Lifestyle|24.99|16
+LIFE-052|Travel Mug Gen 2|Lifestyle|18.99|63
+LIFE-053|Backpack Gen 2|Lifestyle|54.99|79
+LIFE-054|Umbrella Gen 2|Lifestyle|16.99|25
+HOME-055|Desk Organizer Gen 2|Home & Office|15.99|64
+HOME-056|Coffee Maker Gen 2|Kitchen|69.99|30
+HOME-057|Electric Kettle Gen 2|Kitchen|39.99|102
+LIFE-058|Lunch Box Gen 2|Lifestyle|22.99|76
+ELEC-059|Phone Charger Gen 2|Electronics|25.99|121
+ELEC-060|Wireless Charger Gen 2|Electronics|32.99|98
+ELEC-061|Wireless Mouse Gen 3|Electronics|24.99|46
+ELEC-062|Mechanical Keyboard Gen 3|Electronics|79.99|99
+ELEC-063|USB-C Hub Gen 3|Computer Accessories|39.99|95
+ELEC-064|Laptop Stand Gen 3|Computer Accessories|34.99|58
+ELEC-065|Bluetooth Speaker Gen 3|Audio|49.99|73
+ELEC-066|Webcam Gen 3|Electronics|59.99|23
+ELEC-067|Noise Cancelling Headphones Gen 3|Audio|129.99|48
+ELEC-068|Portable SSD 1TB Gen 3|Storage|89.99|141
+ELEC-069|USB Flash Drive 128GB Gen 3|Storage|19.99|67
+ELEC-070|HDMI Cable Gen 3|Computer Accessories|14.99|46
+HOME-071|Desk Lamp Gen 3|Home & Office|29.99|123
+HOME-072|Office Chair Gen 3|Furniture|189.99|102
+HOME-073|Standing Desk Gen 3|Furniture|299.99|74
+HOME-074|Whiteboard Gen 3|Office Supplies|44.99|147
+OFFC-075|Notebook Gen 3|Office Supplies|6.99|61
+OFFC-076|Ballpoint Pens Gen 3|Office Supplies|8.99|88
+OFFC-077|Stapler Gen 3|Office Supplies|12.99|19
+OFFC-078|Printer Paper Gen 3|Office Supplies|9.99|63
+OFFC-079|Calculator Gen 3|Office Supplies|21.99|13
+OFFC-080|File Folders Gen 3|Office Supplies|7.99|85
+LIFE-081|Water Bottle Gen 3|Lifestyle|24.99|107
+LIFE-082|Travel Mug Gen 3|Lifestyle|18.99|73
+LIFE-083|Backpack Gen 3|Lifestyle|54.99|21
+LIFE-084|Umbrella Gen 3|Lifestyle|16.99|59
+HOME-085|Desk Organizer Gen 3|Home & Office|15.99|150
+HOME-086|Coffee Maker Gen 3|Kitchen|69.99|85
+HOME-087|Electric Kettle Gen 3|Kitchen|39.99|59
+LIFE-088|Lunch Box Gen 3|Lifestyle|22.99|132
+ELEC-089|Phone Charger Gen 3|Electronics|25.99|106
+ELEC-090|Wireless Charger Gen 3|Electronics|32.99|122
+ELEC-091|Wireless Mouse Gen 4|Electronics|24.99|41
+ELEC-092|Mechanical Keyboard Gen 4|Electronics|79.99|72
+ELEC-093|USB-C Hub Gen 4|Computer Accessories|39.99|40
+ELEC-094|Laptop Stand Gen 4|Computer Accessories|34.99|68
+ELEC-095|Bluetooth Speaker Gen 4|Audio|49.99|148
+ELEC-096|Webcam Gen 4|Electronics|59.99|142
+ELEC-097|Noise Cancelling Headphones Gen 4|Audio|129.99|72
+ELEC-098|Portable SSD 1TB Gen 4|Storage|89.99|114
+ELEC-099|USB Flash Drive 128GB Gen 4|Storage|19.99|107
+ELEC-100|HDMI Cable Gen 4|Computer Accessories|14.99|97
+HOME-101|Desk Lamp Gen 4|Home & Office|29.99|61
+HOME-102|Office Chair Gen 4|Furniture|189.99|40
+HOME-103|Standing Desk Gen 4|Furniture|299.99|135
+HOME-104|Whiteboard Gen 4|Office Supplies|44.99|131
+OFFC-105|Notebook Gen 4|Office Suplies|6.99|28
+OFFC-106|Ballpoint Pens Gen 4|Office Supplies|8.99|17
+OFFC-107|Stapler Gen 4|Office Supplies|12.99|33
+OFFC-108|Printer Paper Gen 4|Office Supplies|9.99|44
+OFFC-109|Calculator Gen 4|Office Supplies|21.99|45
+OFFC-110|File Folders Gen 4|Office Supplies|7.99|113
+LIFE-111|Water Bottle Gen 4|Lifestyle|24.99|21
+LIFE-112|Travel Mug Gen 4|Lifesyle|18.99|103
+LIFE-113|Backpack Gen 4|Lifestyle|54.99|102
+LIFE-114|Umbrella Gen 4|Lifestyle|16.99|124
+HOME-115|Desk Organizer Gen 4|Home & Office|15.99|140
+HOME-116|Coffee Maker Gen 4|Kitchen|69.99|69
+HOME-117|Electric Kettle Gen 4|Kitcen|39.99|146
+LIFE-118|Lunch Box Gen 4|Lifestyle|22.99|7
+ELEC-119|Phone Charger Gen 4|Electronics|25.99|34
+ELEC-120|Wireless Charger Gen 4|Electronics|32.99|142
+ELEC-121|Wireless Mouse Gen 5|Electronics|24.99|73
+ELEC-122|Mechanical Keyboard Gen 5|Electronics|79.99|92
+ELEC-123|USB-C Hub Gen 5|Computer Accessories|39.99|33
+ELEC-124|Laptop Stand Gen 5|Computer Accessories|34.99|80
+ELEC-125|Bluetooth Speaker Gen 5|Audio|49.99|116
+ELEC-126|Webcam Gen 5|Electronics|59.99|45
+ELEC-127|Noise Cancelling Headphones Gen 5|Audio|129.99|121
+ELEC-128|Portable SSD 1TB Gen 5|Storage|89.99|5
+ELEC-129|USB Flash Drive 128GB Gen 5|Storage|19.99|72
+ELEC-130|HDMI Cable Gen 5|Computer Accessories|14.99|133
+HOME-131|Desk Lamp Gen 5|Home & Office|29.99|50
+HOME-132|Office Chair Gen 5|Furniture|189.99|134
+HOME-133|Standing Desk Gen 5|Furniture|299.99|32
+HOME-134|Whiteboard Gen 5|Office Supplies|44.99|81
+OFFC-135|Notebook Gen 5|Office Supplies|6.99|134
+OFFC-136|Ballpoint Pens Gen 5|Office Supplies|8.99|55
+OFFC-137|Stapler Gen 5|office Suplies|12.99|44
+OFFC-138|Printer Paper Gen 5|Office Supplies|9.99|100
+OFFC-139|Calculator Gen 5|Office Supplies|21.99|46
+OFFC-140|File Folders Gen 5|Office Supplies|7.99|143
+LIFE-141|Water Bottle Gen 5|Lifestyle|24.99|140
+LIFE-142|Travel Mug Gen 5|Lifestyle|18.99|5
+LIFE-143|Backpack Gen 5|Lifestyle|54.99|87
+LIFE-144|Umbrella Gen 5|Lifestyle|16.99|130
+HOME-145|Desk Organizer Gen 5|Home & Office|15.99|9
+HOME-146|Coffee Maker Gen 5|Kitchen|69.99|33
+HOME-147|Electric Kettle Gen 5|Kitchen|39.99|97
+LIFE-148|Lunch Box Gen 5|Lifestyle|22.99|83
+ELEC-149|Phone Charger Gen 5|Electronics|25.99|66
+ELEC-150|Wireless Charger Gen 5|Electronics|32.99|19
+ELEC-151|Wireless Mouse Gen 6|Electronics|24.99|66
+ELEC-152|Mechanical Keyboard Gen 6|Electronics|79.99|150
+ELEC-153|USB-C Hub Gen 6|Computer Accessories|39.99|25
+ELEC-154|Laptop Stand Gen 6|Computer Accessories|34.99|26
+ELEC-155|Bluetooth Speaker Gen 6|Audio|49.99|129
+ELEC-156|Webcam Gen 6|Electronics|59.99|22
+ELEC-157|Noise Cancelling Headphones Gen 6|Audio|129.99|141
+ELEC-158|Portable SSD 1TB Gen 6|Storage|89.99|37
+ELEC-159|USB Flash Drive 128GB Gen 6|Storage|19.99|37
+ELEC-160|HDMI Cable Gen 6|Computer Accessories|14.99|126
+HOME-161|Desk Lamp Gen 6|Home & Office|29.99|145
+HOME-162|Office Chair Gen 6|Furniture|189.99|47
+HOME-163|Standing Desk Gen 6|Furniture|299.99|72
+HOME-164|Whiteboard Gen 6|Office Supplies|44.99|140
+OFFC-165|Notebook Gen 6|Office Supplies|6.99|113
+OFFC-166|Ballpoint Pens Gen 6|Office Supplies|8.99|59
+OFFC-167|Stapler Gen 6|Office Supplies|12.99|143
+OFFC-168|Printer Paper Gen 6|Office Supplies|9.99|56
+OFFC-169|Calculator Gen 6|Office Supplies|21.99|84
+OFFC-170|File Folders Gen 6|Office Supplies|7.99|107
+LIFE-171|Water Bottle Gen 6|Lifestyle|24.99|100
+LIFE-172|Travel Mug Gen 6|Lifestyle|18.99|117
+LIFE-173|Backpack Gen 6|Lifestyle|54.99|137
+LIFE-174|Umbrella Gen 6|Lifestyle|16.99|120
+HOME-175|Desk Organizer Gen 6|Home & Office|15.99|35
+HOME-176|Coffee Maker Gen 6|Kitchen|69.99|68
+HOME-177|Electric Kettle Gen 6|Kitchen|39.99|62
+LIFE-178|Lunch Box Gen 6|Lifestyle|22.99|21
+ELEC-179|Phone Charger Gen 6|Electronics|25.99|91
+ELEC-180|Wireless Charger Gen 6|Electronics|32.99|10
+ELEC-181|Wireless Mouse Gen 7|Electronics|24.99|146
+ELEC-182|Mechanical Keyboard Gen 7|Electronics|79.99|63
+ELEC-183|USB-C Hub Gen 7|Computer Accessories|39.99|61
+ELEC-184|Laptop Stand Gen 7|Computer Accessories|34.99|6
+ELEC-185|Bluetooth Speaker Gen 7|Audio|49.99|23
+ELEC-186|Webcam Gen 7|Electronics|59.99|20
+ELEC-187|Noise Cancelling Headphones Gen 7|Audio|129.99|63
+ELEC-188|Portable SSD 1TB Gen 7|Storage|89.99|22
+ELEC-189|USB Flash Drive 128GB Gen 7|Storage|19.99|13
+ELEC-190|HDMI Cable Gen 7|Computer Accessories|14.99|89
+HOME-191|Desk Lamp Gen 7|Home & Office|29.99|23
+HOME-192|Office Chair Gen 7|Furniture|189.99|136
+HOME-193|Standing Desk Gen 7|Furniture|299.99|65
+HOME-194|Whiteboard Gen 7|Office Supplies|44.99|76
+OFFC-195|Notebook Gen 7|Office Supplies|6.99|129
+OFFC-196|Ballpoint Pens Gen 7|Office Supplies|8.99|59
+OFFC-197|Stapler Gen 7|Office Supplies|12.99|143
+OFFC-198|Printer Paper Gen 7|Office Supplies|9.99|38
+OFFC-199|Calculator Gen 7|Office Supplies|21.99|126
+OFFC-200|File Folders Gen 7|Office Supplies|7.99|67

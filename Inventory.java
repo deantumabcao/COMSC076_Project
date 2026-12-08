@@ -30,8 +30,7 @@ public class Inventory<T> {
 
         Inventory<Product> inventory = new Inventory<>();
         try {
-            inventory.loadData();
-            System.out.println("Successfully loaded data file 'inventory.txt'");
+            inventory.loadData("inventory copy.txt");
         } catch (IOException e) {
             System.out.println("Error: Failed to load data file 'inventory.txt': " + e.getMessage());
         }
@@ -624,13 +623,13 @@ public class Inventory<T> {
     /**
      * Authors: Leyi Jing, Gregorio Pena, Dean Tumabcao
      */
-    public void loadData() throws IOException {
+    public void loadData(String path) throws IOException {
         /**
          * create BufferedReader
          * while readline not null, read
          */
         Inventory<Product> loaded = new Inventory<>();
-        try (BufferedReader reader = Files.newBufferedReader(Path.of("inventory.txt"))) {// use BufferedReader over
+        try (BufferedReader reader = Files.newBufferedReader(Path.of(path))) {// use BufferedReader over
                                                                                          // FileReader/PrintReader as
                                                                                          // handling bulk data
 
@@ -646,7 +645,7 @@ public class Inventory<T> {
                 try {
                     List<String> fields = parseRow(line);// get string values
                     if (fields.size() != 5) {
-                        throw new IllegalArgumentException("Expected five CSV fields.");
+                        throw new IllegalArgumentException("Expected five fields");
                     }
                     if (loaded.productMap.containsKey(fields.get(1))) {
                         loaded.productMap.put(fields.get(1), new Product(fields.get(1), fields.get(0), fields.get(2),
@@ -658,7 +657,7 @@ public class Inventory<T> {
             }
         }
         productMap = loaded.productMap;
-        System.out.println(productMap);
+        System.out.println("Successfully loaded data file "+path);
     }
 
     /**
