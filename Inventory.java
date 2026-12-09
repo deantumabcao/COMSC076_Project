@@ -3,8 +3,8 @@ Author: Kristy Thai, Gregorio Pena, Jesse Hawkes, Leyi Jing, Dean Tumabcao
 Course: COMSC76
 Creation Date: 12/1/2026
 */
-
-import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.Scanner;
 import java.io.BufferedReader;
@@ -23,7 +23,7 @@ import java.nio.file.StandardCopyOption;
 public class Inventory<T> {
     private static Scanner scanner = new Scanner(System.in);// user input
 
-    private HashMap<String, Product> productMap = new HashMap<>(); // key, value pairs for product inventory
+    private Map<String, Product> productMap = new LinkedHashMap<>(); // key, value pairs for product inventory
     private String adminPassword = "codingrocks";
 
     /**
@@ -419,7 +419,7 @@ public class Inventory<T> {
     /**
      * Authors: Dean Tumabcao
      */
-    public Product searchProduct(HashMap<String, Product> productMap) {
+    public Product searchProduct(Map<String, Product> productMap) {
         String idLetters = "";
         while (true) {
             System.out.print("Enter ID 4-letter code (ex. OFFC): ");
@@ -458,7 +458,7 @@ public class Inventory<T> {
     /**
      * Authors: Dean Tumabcao
      */
-    public void printProduct(HashMap<String, Product> productMap, String id) {
+    public void printProduct(Map<String, Product> productMap, String id) {
         id = id.strip().toUpperCase();
         Product p = productMap.get(id);
         if (p != null) {
@@ -471,7 +471,7 @@ public class Inventory<T> {
      * Authors: Gregorio Pena
      */
     private Product replace(Product original, String category, int quantity) {
-        Product updated = new Product(original.getId(), original.getName(), category, original.getPrice(), quantity);
+        Product updated = new Product(original.getName(), original.getId(), category, original.getPrice(), quantity);
         productMap.put(original.getId(), updated);
         return updated;
     }
@@ -638,9 +638,6 @@ public class Inventory<T> {
             return;
         }
 
-        // Sort products by ID
-        Collections.sort(products, Comparator.comparing(Product::getId));
-
         // Display inventory summary
         System.out.println("Products currently in stock: " + products.size());
         System.out.println("Total units available: " + totalUnits);
@@ -745,7 +742,7 @@ public class Inventory<T> {
          * create BufferedReader
          * while readline not null, read
          */
-        HashMap<String, Product> loadedProducts = new HashMap<>();
+        Map<String, Product> loadedProducts = new LinkedHashMap<>();
         try (BufferedReader reader = Files.newBufferedReader(Path.of(pathStr))) {// use BufferedReader over
                                                                                  // FileReader/PrintReader as
                                                                                  // handling bulk data
